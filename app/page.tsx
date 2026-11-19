@@ -1,3 +1,4 @@
+import { LiveStatusPanel } from '@/components/mission/live-status'
 import { MissionOverview } from '@/components/mission/mission-overview'
 import { WorkspaceLauncher } from '@/components/mission/workspace-launcher'
 import { Clock } from '@/components/start/clock'
@@ -18,6 +19,10 @@ export default function Page() {
       </section>
 
       <MissionOverview />
+      <section aria-label="Live workstation status">
+        <h2 className="mb-3 text-lg font-semibold">Live workstation view</h2>
+        <LiveStatusPanel />
+      </section>
       <WorkspaceLauncher />
       <QuickLinks />
       <WorkstationCard />
