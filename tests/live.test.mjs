@@ -5,10 +5,20 @@ import os from "node:os"
 import path from "node:path"
 import test from "node:test"
 
+import { existsSync } from "node:fs"
 import { adminGate, isAdminUser, qpuGate, readSessionUserId, signSessionCookie } from "../lib/mission/admin.ts"
-import { collectLiveStatus, countRuns, readDnalang, scanRepos } from "../lib/mission/live.ts"
+import { collectLiveStatus, countRuns, DEFAULT_DNALANG_DIR, readDnalang, scanRepos } from "../lib/mission/live.ts"
 
-const DNALANG_DIR = "/home/osiris/osiris-assessment/work/dnalang-core"
+function ensureDnalangFixture() {
+  if (existsSync(DEFAULT_DNALANG_DIR)) return DEFAULT_DNALANG_DIR
+  const dir = mkdtempSync(path.join(os.tmpdir(), "qal-dnalang-"))
+  writeFileSync(path.join(dir, "pyproject.toml"), '[project]\nname = "dnalang"\nversion = "0.4.0"\n')
+  mkdirSync(path.join(dir, "examples"))
+  writeFileSync(path.join(dir, "examples", "bell.dna"), "organism bell {}\n")
+  return dir
+}
+
+const DNALANG_DIR = ensureDnalangFixture()
 
 test("scanRepos inventories real git checkouts read-only", async () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), "qal-repos-"))

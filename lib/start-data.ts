@@ -25,48 +25,48 @@ export type LinkGroup = {
 
 export const linkGroups: LinkGroup[] = [
   {
-    title: 'Platform code',
+    title: 'Governed runtime',
     links: [
-      { label: 'quantum-osiris', href: 'https://github.com/quantum-osiris', hint: 'GitHub profile' },
-      { label: 'quantum-ide', href: 'https://github.com/quantum-osiris/quantum-ide', hint: 'IDE, private repo' },
-      { label: 'osiris-cli', href: 'https://github.com/quantum-osiris/osiris-cli', hint: 'Governed console' },
-      { label: 'osiris-governance', href: 'https://github.com/quantum-osiris/osiris-governance', hint: 'Capability governor' },
+      { label: 'osiris-cli', href: 'https://github.com/quantum-osiris/osiris-cli', hint: 'Canonical L0–L8 console' },
+      { label: 'osiris-governance', href: 'https://github.com/quantum-osiris/osiris-governance', hint: 'RFC 8785 & grants' },
+      { label: 'osiris-android', href: 'https://github.com/quantum-osiris/osiris-android', hint: 'Kotlin edge & IME' },
+      { label: 'osiris-cybercontext', href: 'https://github.com/devinphillipdavis/osiris-cybercontext', hint: 'BEIR & SSHSIG capsules' },
     ],
   },
   {
-    title: 'Research code',
+    title: 'Compiler & QEC',
     links: [
-      { label: 'dnalang-core', href: 'https://github.com/quantum-osiris/dnalang-core', hint: 'Language and compiler' },
-      { label: 'bridge', href: 'https://github.com/quantum-osiris/bridge', hint: 'DD search controller' },
-      { label: 'organism_sim', href: 'https://github.com/quantum-osiris/organism_sim', hint: 'Artificial-life sim' },
-      { label: 'qLDPC challenge', href: 'https://github.com/unitaryfoundation/qldpc-challenge', hint: 'Frontier board' },
+      { label: 'dnalang-core', href: 'https://github.com/quantum-osiris/dnalang-core', hint: 'OpenQASM 3 & LCID/PCID' },
+      { label: 'osiris-qec', href: 'https://github.com/quantum-osiris/osiris-qec', hint: '[[16,2,4]] & Shor N=15/21' },
+      { label: 'quantinuum-qccd', href: 'https://github.com/quantum-osiris/quantinuum-qccd-showcase', hint: 'TKET, Guppy & [[72,12,6]]' },
+      { label: 'qldpc-challenge', href: 'https://github.com/devinphillipdavis/qldpc-challenge', hint: 'Bivariate-Bicycle search' },
     ],
   },
   {
-    title: 'Quantum & research',
+    title: 'Zenodo artifacts',
     links: [
-      { label: 'IBM Quantum', href: 'https://quantum.cloud.ibm.com', hint: 'Jobs and backends' },
-      { label: 'Zenodo uploads', href: 'https://zenodo.org/me/uploads', hint: 'Records and DOIs' },
-      { label: 'OSIRIS record', href: 'https://zenodo.org/records/23991499', hint: 'Zenodo 23991499' },
-      { label: 'arXiv quant-ph', href: 'https://arxiv.org/list/quant-ph/new', hint: 'New papers' },
+      { label: 'OSIRIS-QEC-001', href: 'https://doi.org/10.5281/zenodo.24293756', hint: '393,216 shots · ibm_fez' },
+      { label: 'OSIRIS-HP-004 v2.1', href: 'https://doi.org/10.5281/zenodo.24486953', hint: '585,728 shots · 2 QPUs' },
+      { label: 'OSIRIS v5.3.0 DD', href: 'https://doi.org/10.5281/zenodo.23983003', hint: 'E3–E4 & ZZ-Ramsey' },
+      { label: 'BitArray Audit', href: 'https://doi.org/10.5281/zenodo.24486962', hint: '59 jobs · qdecode v1.1.0' },
     ],
   },
   {
     title: 'Local node',
     links: [
-      { label: 'Ollama API', href: 'http://localhost:11434', hint: 'localhost:11434' },
-      { label: 'Ground station', href: 'http://localhost:3077', hint: 'localhost:3077' },
-      { label: 'Dev server', href: 'http://localhost:3000', hint: 'localhost:3000' },
-      { label: 'Router', href: 'http://192.168.1.1', hint: 'Gateway admin' },
+      { label: 'Ollama API', href: 'http://localhost:11434', hint: 'Mentor routing (:11434)' },
+      { label: 'OSIRIS daemon', href: 'http://127.0.0.1:8765', hint: 'Loopback API (:8765)' },
+      { label: 'Ground station', href: 'http://localhost:3077', hint: 'XT505 gate (:3077)' },
+      { label: 'HELIX IDE', href: 'http://localhost:3000', hint: 'localhost:3000' },
     ],
   },
   {
-    title: 'Platform',
+    title: 'Portals & archives',
     links: [
-      { label: 'Vercel', href: 'https://vercel.com/dashboard', hint: 'Deployments' },
-      { label: 'v0', href: 'https://v0.app', hint: 'Build UI' },
-      { label: 'WSL docs', href: 'https://learn.microsoft.com/windows/wsl/', hint: 'Microsoft Learn' },
-      { label: 'NVIDIA drivers', href: 'https://www.nvidia.com/en-us/drivers/', hint: 'GPU + CUDA on WSL' },
+      { label: 'quantum-osiris', href: 'https://github.com/quantum-osiris', hint: 'Canonical GitHub org' },
+      { label: 'quantumosiris.com', href: 'https://quantumosiris.com', hint: 'Static record board' },
+      { label: 'quantumagentlab.com', href: 'https://www.quantumagentlab.com', hint: 'HELIX Workbench' },
+      { label: 'IBM Quantum', href: 'https://quantum.cloud.ibm.com', hint: 'Heron r2 backends' },
     ],
   },
 ]

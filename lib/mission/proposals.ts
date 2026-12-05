@@ -38,6 +38,7 @@ export interface ProposalBundle {
 const SPRINT_PLAN = 'Sprint 1 plan, 15 Nov 2026'
 const RECONCILIATION = 'Evidence reconciliation, 15 Nov 2026'
 const XT505_REPORT = 'XT505 status report, 10 Nov 2026'
+const RESEARCH_BRIEF = 'OSIRIS research brief, 30 Nov 2026'
 
 /**
  * Records taken from the operator's own documents. Each one names its source and arrives
@@ -235,6 +236,59 @@ export const PROPOSAL_BUNDLES: readonly ProposalBundle[] = [
           },
         ],
         programs: [],
+      },
+    ],
+  },
+  {
+    id: 'research-brief-2026-11-30',
+    title: 'Confirmatory Heron r2 & solicitation queue (30 Nov 2026)',
+    description:
+      'Proposed follow-up queue from OSIRIS_RESEARCH_BRIEF_2026-11-30.md. Tier 3 hardware rules apply: write-ahead SHA-locked QPY, quota check >= 25 s, and explicit operator approval before any QPU submission.',
+    projects: [
+      {
+        name: 'osiris-cli: confirmatory Heron r2 multi-window queue',
+        summary:
+          'Resolve the OSIRIS-ECHO two-window split (Δρ = -0.061 vs +0.494) and complete preregistered GHZ 6–8Q and REP5 second-window replications.',
+        sourceRef: RESEARCH_BRIEF,
+        milestones: [{ key: 'tier3-prereg', title: 'Commit write-ahead confirmatory amendments' }],
+        tasks: [
+          {
+            title: 'Commit OSIRIS-ECHO N=6 multi-calibration-window confirmatory amendment',
+            doneWhen:
+              'Write-ahead preregistration SHA committed specifying N = 6 distinct calibration cycles, frozen QPY sha256:538af9be…, and 95% window-bootstrap CI excluding 0.',
+            notes: 'Exclude the two existing pilot windows from the confirmatory endpoint.',
+            milestoneKey: 'tier3-prereg',
+          },
+          {
+            title: 'Stage GHZ 6–8 qubit parity-oscillation & F > 0.5 witness replication',
+            doneWhen:
+              'Staged QPY bundle includes 5-qubit replication control plus 6–8 qubit parity oscillation circuits with raw and readout-mitigated witness rules.',
+            notes: 'Audit follow-up to record 18781261.',
+            milestoneKey: 'tier3-prereg',
+          },
+          {
+            title: 'Replicate REP5 syndrome scaling in a second calibration window or on ibm_kingston',
+            doneWhen: 'Second independent window recorded against Zenodo 24531362 (Λ_3→5 = 2.12 baseline).',
+            notes: 'No QPU submission without explicit owner approval.',
+            milestoneKey: null,
+          },
+        ],
+        programs: [
+          {
+            title: 'OSIRIS-ECHO: multi-window coupler/readout drift ranking',
+            question:
+              'Does in-job ECHO probing predict layout performance better than static backend calibration across N = 6 independent calibration windows?',
+            hypotheses: [
+              {
+                statement:
+                  'Mean Spearman rank delta Δρ = ρ_echo - ρ_cal across N = 6 distinct calibration windows has a 95% bootstrap CI strictly above 0.',
+                decisionRule: '95% window-bootstrap lower confidence bound > 0 across 6 post-amendment windows.',
+                verdict: 'open',
+                verdictNote: 'Pilot windows 1 and 2 split (-0.061 vs +0.494) and are excluded from confirmatory test.',
+              },
+            ],
+          },
+        ],
       },
     ],
   },

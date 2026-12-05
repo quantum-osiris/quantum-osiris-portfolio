@@ -13,6 +13,7 @@ import { execFile } from "node:child_process"
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 export interface LiveSection<T> {
   available: boolean
@@ -53,8 +54,14 @@ export interface LiveStatus {
   runs: LiveSection<{ dir: string; count: number }>
 }
 
-export const DEFAULT_SCAN_DIR = "/home/osiris/osiris-assessment/work"
-export const DEFAULT_DNALANG_DIR = "/home/osiris/osiris-assessment/work/dnalang-core"
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url))
+const SIBLING_ORG_DIR = path.resolve(MODULE_DIR, "../../..")
+const LEGACY_SCAN_DIR = "/home/osiris/osiris-assessment/work"
+
+export const DEFAULT_SCAN_DIR = existsSync(path.join(SIBLING_ORG_DIR, "dnalang-core"))
+  ? SIBLING_ORG_DIR
+  : LEGACY_SCAN_DIR
+export const DEFAULT_DNALANG_DIR = path.join(DEFAULT_SCAN_DIR, "dnalang-core")
 export const DEFAULT_OSIRIS_BASE = "http://127.0.0.1:8765"
 export const MAX_REPOS = 25
 
@@ -86,7 +93,10 @@ export async function scanRepos(scanDir: string): Promise<RepoInfo[]> {
         return null
       }
     }
-    const remote = await safe(["remote", "get-url", "origin"]) ?? await safe(["remote", "get-url", "github"])
+    const remote =
+      (await safe(["remote", "get-url", "origin"])) ??
+      (await safe(["remote", "get-url", "canonical"])) ??
+      (await safe(["remote", "get-url", "github"]))
     const branch = await safe(["rev-parse", "--abbrev-ref", "HEAD"])
     const head = await safe(["rev-parse", "--short", "HEAD"])
     const status = await safe(["status", "--porcelain"])
