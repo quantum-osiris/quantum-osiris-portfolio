@@ -1,6 +1,7 @@
 import { LiveStatusPanel } from '@/components/mission/live-status'
 import { MissionOverview } from '@/components/mission/mission-overview'
 import { WorkspaceLauncher } from '@/components/mission/workspace-launcher'
+import { NodePairingPanel } from '@/components/pairing/node-pairing-panel'
 import { HardwareBenchmarksSection } from '@/components/portfolio/hardware-benchmarks'
 import { PortfolioHero } from '@/components/portfolio/portfolio-hero'
 import { RuntimePillarsSection } from '@/components/portfolio/runtime-pillars-section'
@@ -10,7 +11,6 @@ import { ZenodoProvenanceSection } from '@/components/portfolio/zenodo-provenanc
 import { Clock } from '@/components/start/clock'
 import { QuickLinks } from '@/components/start/quick-links'
 import { SearchBar } from '@/components/start/search-bar'
-import { WorkstationCard } from '@/components/start/workstation-card'
 
 export default function Page() {
   return (
@@ -55,14 +55,13 @@ export default function Page() {
 
         <MissionOverview />
 
-        <section aria-label="Live workstation status">
-          <h3 className="mb-3 text-base font-semibold text-foreground">Live workstation view</h3>
+        <section aria-label="Live workstation status" className="flex flex-col gap-6">
+          <NodePairingPanel />
           <LiveStatusPanel />
         </section>
 
         <WorkspaceLauncher />
         <QuickLinks />
-        <WorkstationCard />
       </section>
     </div>
   )
