@@ -1,3 +1,4 @@
+import { AndroidEdgeShowcase } from '@/components/android-suite/android-edge-showcase'
 import { LiveStatusPanel } from '@/components/mission/live-status'
 import { MissionOverview } from '@/components/mission/mission-overview'
 import { WorkspaceLauncher } from '@/components/mission/workspace-launcher'
@@ -24,6 +25,8 @@ export default function Page() {
       <ScopedNullsSection />
 
       <RuntimePillarsSection />
+
+      <AndroidEdgeShowcase />
 
       <SystemsContextSection />
 
