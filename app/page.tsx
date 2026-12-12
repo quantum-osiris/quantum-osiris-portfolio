@@ -1,4 +1,5 @@
 import { LiveStatusPanel } from '@/components/mission/live-status'
+import { LoopbackNodeProvider } from '@/components/mission/loopback-context'
 import { MissionOverview } from '@/components/mission/mission-overview'
 import { WorkspaceLauncher } from '@/components/mission/workspace-launcher'
 import { HardwareBenchmarksSection } from '@/components/portfolio/hardware-benchmarks'
@@ -40,8 +41,9 @@ export default function Page() {
             Workstation Mission Control
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Interactive project, hypothesis, and SHA-256 hash-chained activity workspace stored locally in this browser,
-            paired with read-only loopback status from the local OSIRIS engineering node.
+            Interactive project, hypothesis, and SHA-256 hash-chained activity workspace stored locally in this browser.
+            A static, manifest-backed evaluator archive is shown by default; loopback telemetry from a local OSIRIS node
+            is strictly opt-in.
           </p>
         </div>
 
@@ -55,14 +57,16 @@ export default function Page() {
 
         <MissionOverview />
 
-        <section aria-label="Live workstation status">
-          <h3 className="mb-3 text-base font-semibold text-foreground">Live workstation view</h3>
-          <LiveStatusPanel />
-        </section>
+        <LoopbackNodeProvider>
+          <section aria-label="Workstation telemetry">
+            <h3 className="mb-3 text-base font-semibold text-foreground">Workstation telemetry</h3>
+            <LiveStatusPanel />
+          </section>
 
-        <WorkspaceLauncher />
-        <QuickLinks />
-        <WorkstationCard />
+          <WorkspaceLauncher />
+          <QuickLinks />
+          <WorkstationCard />
+        </LoopbackNodeProvider>
       </section>
     </div>
   )

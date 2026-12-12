@@ -35,6 +35,14 @@ export interface Sha256Artifact {
   sha256: string
 }
 
+export interface ReplayLinkSpec {
+  campaign: string
+  doi: string
+  backend?: QuantumBackendSpec['id']
+  qpySha256?: string
+  pcid?: string
+}
+
 export interface HardwareCampaign {
   id: string
   code: string
@@ -55,6 +63,7 @@ export interface HardwareCampaign {
   keyFindings: readonly string[]
   scopeBoundary: string
   digests: readonly Sha256Artifact[]
+  replayTarget: ReplayLinkSpec
 }
 
 export interface V530ExperimentSlice {
@@ -83,6 +92,7 @@ export interface ZenodoDeposit {
   scopeNote: string
   sha256?: string
   artifactLabel?: string
+  replayTarget?: ReplayLinkSpec
 }
 
 export interface ForensicAuditRecord {
@@ -97,6 +107,7 @@ export interface ForensicAuditRecord {
   defectMechanism: string
   recoveredOrScopedOutcome: string
   digests: readonly Sha256Artifact[]
+  replayTarget?: ReplayLinkSpec
 }
 
 export interface GovernanceStage {
@@ -221,6 +232,12 @@ export const HERON_CAMPAIGNS: readonly HardwareCampaign[] = [
       { label: 'physical_qec001_fez_raw_counts.json.gz', sha256: 'cdae697c364e2aad2085cc3585039d079baf4b3d1bb619dcb6178647b75646c1' },
       { label: 'physical_qec001_fez_results.json', sha256: '9621d42efba1317d543ca6a9674d0e7821905dcc626b9c3fd1da939c97525d4b' },
     ],
+    replayTarget: {
+      campaign: 'OSIRIS-QEC-001',
+      doi: '10.5281/zenodo.24293756',
+      backend: 'ibm_fez',
+      qpySha256: '357a29ad2746e2be94522702516dce3e04319894c1dc981596c9a3640041c056',
+    },
   },
   {
     id: 'osiris-hp-004',
@@ -252,6 +269,12 @@ export const HERON_CAMPAIGNS: readonly HardwareCampaign[] = [
       { label: 'hp004b_fez_staged.qpy', sha256: '6d7e5a6d17a002b5551eba35fb99b29661044477a9f6b91fb9dc51376a3025d9' },
       { label: 'hp004b_fez_results.json', sha256: '02e73a4687290470dc575c7f1878cfc895b76243de76bb36fbf083f0a63d5fda' },
     ],
+    replayTarget: {
+      campaign: 'OSIRIS-HP-004 / HP-004B',
+      doi: '10.5281/zenodo.24486953',
+      backend: 'ibm_fez',
+      qpySha256: '6d7e5a6d17a002b5551eba35fb99b29661044477a9f6b91fb9dc51376a3025d9',
+    },
   },
   {
     id: 'heron-stag-xy8',
@@ -276,6 +299,11 @@ export const HERON_CAMPAIGNS: readonly HardwareCampaign[] = [
     scopeBoundary:
       'Gain is localized to couplers with elevated static ZZ coupling (ζ_14,15 = 3.170 kHz). Subsequent cross-chip blind transfer without coupler tomography (Experiment E3, v5.3.0) was null (p = 0.218), and earlier unspaced YY numbers were retired as transpiler pulse-cancellation artifacts.',
     digests: [],
+    replayTarget: {
+      campaign: 'STAG-XY8-HERON-R2',
+      doi: '10.5281/zenodo.23967473',
+      backend: 'ibm_marrakesh',
+    },
   },
   {
     id: 'tesseract-map-02',
@@ -305,6 +333,12 @@ export const HERON_CAMPAIGNS: readonly HardwareCampaign[] = [
       { label: 'staged_circuits.qpy', sha256: '409dc7365405ed20bde035683ae022a09778a1c58e186edd64fe5077154d7bf9' },
       { label: 'live_raw_counts.json', sha256: '957c1c94e8fa9c514ec0d515fe307c21e6aa9ee68cce19c769d463e9cf132270' },
     ],
+    replayTarget: {
+      campaign: 'TESSERACT-MAP-02',
+      doi: '10.5281/zenodo.24406426',
+      backend: 'ibm_marrakesh',
+      qpySha256: '409dc7365405ed20bde035683ae022a09778a1c58e186edd64fe5077154d7bf9',
+    },
   },
 ] as const
 
@@ -364,6 +398,11 @@ export const OSIRIS_V530_DATASET = {
     { label: 'analysis_exp_e4.json', sha256: '39c3fdbb799d91eecec9fc636931a21175eb79e9613a45db028a1fae3744d146' },
     { label: 'analysis_zz_ramsey_14_15.json', sha256: '44120274e68d4fed41fbb8119f323117df4ae038c015c31945b4ea43c69348a5' },
   ] satisfies readonly Sha256Artifact[],
+  replayTarget: {
+    campaign: 'OSIRIS v5.3.0',
+    doi: '10.5281/zenodo.23983003',
+    backend: 'ibm_marrakesh',
+  } satisfies ReplayLinkSpec,
 } as const
 
 export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
@@ -376,6 +415,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     category: 'hardware',
     title: 'Distance-5 Repetition Scaling (Λ_3→5 = 2.12 mean, 2.83 peak) & Soft-Drift MWPM on ibm_fez',
     scopeNote: 'Job dc3bmlinj2vs73di19s0 (36,864 shots); single calibration window — replication queued.',
+    replayTarget: {
+      campaign: 'REP5-FEZ / BT2T-004',
+      doi: '10.5281/zenodo.24531362',
+      backend: 'ibm_fez',
+    },
   },
   {
     recordId: '24520723',
@@ -386,6 +430,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     category: 'hardware',
     title: 'Binary Tetrahedral 2T ⊂ SU(2) Structured 72-CZ Inversion vs. Generic Synthesis (+46.8 pp on ibm_fez)',
     scopeNote: 'Job dc2ee3uq4uuc73a56o6g; raw 0.534 vs. 0.066 generic synthesis; H3 (SPAM) refuted by 14.9× q24 drift.',
+    replayTarget: {
+      campaign: 'BT2T-001-FEZ',
+      doi: '10.5281/zenodo.24520723',
+      backend: 'ibm_fez',
+    },
   },
   {
     recordId: '24486962',
@@ -398,6 +447,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     scopeNote: 'Resolves 128-byte NumPy .npy header shift across 50 SamplerV2 payloads (624,640 shots) + 9 workload archives.',
     sha256: 'c32697cc9b91d909cf4080c622a980aef48cfd6d447f2de9b3aa561b6b1741aa',
     artifactLabel: 'reproducibility_capsule.json (RFC 8785)',
+    replayTarget: {
+      campaign: 'osiris-qdecode v1.1.0',
+      doi: '10.5281/zenodo.24486962',
+      pcid: 'c32697cc9b91d909cf4080c622a980aef48cfd6d447f2de9b3aa561b6b1741aa',
+    },
   },
   {
     recordId: '24486953',
@@ -410,6 +464,12 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     scopeNote: 'Canonical v2.1 deposit (Concept DOI 10.5281/zenodo.24285576; v2.0 DOI 10.5281/zenodo.24287505).',
     sha256: '02e73a4687290470dc575c7f1878cfc895b76243de76bb36fbf083f0a63d5fda',
     artifactLabel: 'hp004b_fez_results.json',
+    replayTarget: {
+      campaign: 'OSIRIS-HP-004 / HP-004B',
+      doi: '10.5281/zenodo.24486953',
+      backend: 'ibm_fez',
+      qpySha256: '6d7e5a6d17a002b5551eba35fb99b29661044477a9f6b91fb9dc51376a3025d9',
+    },
   },
   {
     recordId: '24486942',
@@ -420,6 +480,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     category: 'hardware',
     title: 'Non-Clifford Trajectory Certification Over Dephased Controls on ibm_fez (+22.8 pp, p_Holm = 6.1e-4)',
     scopeNote: '184,320 shots across jobs dc1tqaanj2vs73dfrt40 and dc23ouqnj2vs73dg3bog.',
+    replayTarget: {
+      campaign: 'XTOP-006 / 006B',
+      doi: '10.5281/zenodo.24486942',
+      backend: 'ibm_fez',
+    },
   },
   {
     recordId: '24486938',
@@ -440,6 +505,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     category: 'dataset',
     title: '42-Job Unified Heron r2 Calibration-Staleness Synthesis (2,174,976 Shots Across ibm_fez & ibm_marrakesh)',
     scopeNote: 'Establishes the calibration window — not shot count alone — as the primary unit of QPU inference.',
+    replayTarget: {
+      campaign: 'Heron-Cal-Synthesis',
+      doi: '10.5281/zenodo.24486928',
+      backend: 'ibm_fez',
+    },
   },
   {
     recordId: '24424726',
@@ -452,6 +522,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     scopeNote: 'Offline ISA compilation (32 ZZPhase, depth 19, 4 recycled ancillas); explicitly marked HARDWARE-UNVALIDATED.',
     sha256: '02d5cb72849f9b473c022e68023486fdecc8c9f7fc3da9a9a9299c3482f31062',
     artifactLabel: 'H2-1 compiled ISA manifest',
+    replayTarget: {
+      campaign: 'OSIRIS-QEC-002 v1.1.1',
+      doi: '10.5281/zenodo.24424726',
+      pcid: '02d5cb72849f9b473c022e68023486fdecc8c9f7fc3da9a9a9299c3482f31062',
+    },
   },
   {
     recordId: '24406426',
@@ -464,6 +539,12 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     scopeNote: 'Job dbto408n26qs739tnrj0; paired with TMAP-03..05 and RO-06/07 readout-drift series.',
     sha256: '409dc7365405ed20bde035683ae022a09778a1c58e186edd64fe5077154d7bf9',
     artifactLabel: 'tmap02 staged QPY',
+    replayTarget: {
+      campaign: 'TESSERACT-MAP-02',
+      doi: '10.5281/zenodo.24406426',
+      backend: 'ibm_marrakesh',
+      qpySha256: '409dc7365405ed20bde035683ae022a09778a1c58e186edd64fe5077154d7bf9',
+    },
   },
   {
     recordId: '24293756',
@@ -476,6 +557,12 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     scopeNote: '3.75× Z-sector & 8.69× X-sector suppression at R=7; QEC-H3 reported PARTIAL without postselection.',
     sha256: '357a29ad2746e2be94522702516dce3e04319894c1dc981596c9a3640041c056',
     artifactLabel: 'qec001_fez_staged_circuits.qpy',
+    replayTarget: {
+      campaign: 'OSIRIS-QEC-001',
+      doi: '10.5281/zenodo.24293756',
+      backend: 'ibm_fez',
+      qpySha256: '357a29ad2746e2be94522702516dce3e04319894c1dc981596c9a3640041c056',
+    },
   },
   {
     recordId: '24082031',
@@ -518,6 +605,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     scopeNote: 'E4 (72 ISA circuits, 73,728 shots, ibm_marrakesh), E3 (81 circuits, 82,944 shots, ibm_fez), ZZ-Ramsey.',
     sha256: '76e474b8ee215a2ec616a165dfb75287ac2d5226d9947481ab32f70f02f49419',
     artifactLabel: 'osiris_research_evidence_v5.3.0.zip',
+    replayTarget: {
+      campaign: 'OSIRIS v5.3.0',
+      doi: '10.5281/zenodo.23983003',
+      backend: 'ibm_marrakesh',
+    },
   },
   {
     recordId: '23967473',
@@ -528,6 +620,11 @@ export const ZENODO_DEPOSITS: readonly ZenodoDeposit[] = [
     category: 'hardware',
     title: 'Staggered XY8 Dynamical Decoupling Validation on 156Q ibm_marrakesh (648 Circuits, 663,552 Shots)',
     scopeNote: '4 hardware jobs establishing +0.0186 Δ⟨XX⟩ on coupled edge (14,15) in the 80–240 ns stagger window.',
+    replayTarget: {
+      campaign: 'STAG-XY8-HERON-R2',
+      doi: '10.5281/zenodo.23967473',
+      backend: 'ibm_marrakesh',
+    },
   },
   {
     recordId: '23305204',
@@ -676,6 +773,11 @@ export const FORENSIC_AUDITS: readonly ForensicAuditRecord[] = [
       { label: 'HARDWARE_PROVENANCE_MANIFEST.json', sha256: '5b541cb3889a4b517dbacb01fe3ae0be441ac826e9707758d4859f6ce52d4c1d' },
       { label: 'osiris_cli/qdecode.py', sha256: 'b56f7d0cdfdebf77d4edad2cdeaed136b5a4632f469bbfad84ebd5a6e353c84a' },
     ],
+    replayTarget: {
+      campaign: 'osiris-qdecode v1.1.0',
+      doi: '10.5281/zenodo.24486962',
+      pcid: 'c32697cc9b91d909cf4080c622a980aef48cfd6d447f2de9b3aa561b6b1741aa',
+    },
   },
   {
     id: 'echo-split-window-null',
@@ -734,7 +836,7 @@ export const GOVERNANCE_PIPELINE: readonly GovernanceStage[] = [
     controlId: 'SYS-024',
     modules: 'claims.py · knowledge.py · research.py',
     invariant:
-      'Pre-generation verdict check blocking REFUTED, ARTIFACT, or NOT_MEASURED constants (θ_lock, Φ=0.7734, τ_0=46 μs, XEB advantage) from positive assertion.',
+      'Pre-generation verdict check blocking REFUTED, ARTIFACT, or NOT_MEASURED constants (θ_lock, Φ, τ_0=46 μs, XEB advantage) from positive assertion.',
   },
   {
     stage: 'L4',
@@ -1064,7 +1166,7 @@ export const SYSTEMS_RESEARCH_TRACKS: readonly SystemsResearchTrack[] = [
     primaryLinks: [
       { label: 'github.com/quantum-osiris', href: 'https://github.com/quantum-osiris' },
       { label: 'quantumosiris.com', href: 'https://quantumosiris.com' },
-      { label: 'quantumagentlab.com', href: 'https://www.quantumagentlab.com' },
+      { label: 'quantumagentlab.com', href: 'https://quantumagentlab.com' },
     ],
   },
   {
@@ -1129,6 +1231,7 @@ export interface PortfolioKpiSummary {
   featuredHeronShots: number
   v530E3E4Shots: number
   bitArrayForensicShots: number
+  itemizedQpuCorpusFloorShots: number
   indexedZenodoCount: number
   canonicalRepoCount: number
   governanceStageCount: number
@@ -1141,11 +1244,14 @@ export function summarizePortfolioKpis(): PortfolioKpiSummary {
     0,
   )
   const v530E3E4Shots = OSIRIS_V530_DATASET.experiments.reduce((sum, exp) => sum + (exp.shots ?? 0), 0)
+  const v530E4Shots = OSIRIS_V530_DATASET.experiments.find((exp) => exp.id === 'v530-e4')?.shots ?? 0
   const bitArrayAudit = FORENSIC_AUDITS.find((audit) => audit.id === 'bitarray-50-payload-audit')
+  const bitArrayForensicShots = bitArrayAudit?.shotsInspected ?? 0
   return {
     featuredHeronShots,
     v530E3E4Shots,
-    bitArrayForensicShots: bitArrayAudit?.shotsInspected ?? 0,
+    bitArrayForensicShots,
+    itemizedQpuCorpusFloorShots: featuredHeronShots + v530E4Shots + bitArrayForensicShots,
     indexedZenodoCount: ZENODO_DEPOSITS.length,
     canonicalRepoCount: CANONICAL_REPO_MAP.filter((repo) => repo.role === 'CANONICAL' || repo.role === 'ACTIVE_SPECIALIZED').length,
     governanceStageCount: GOVERNANCE_PIPELINE.length,

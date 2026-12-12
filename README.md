@@ -88,7 +88,7 @@ Untrusted proposals traverse nine deterministic stages before any state change o
 1. **`L0` Intake** — Bounded capture & automatic credential/env redaction.
 2. **`L1` Intent** — Deterministic risk routing (`LOW | MEDIUM | HIGH | CRITICAL`); zero LLM authority.
 3. **`L2` Orchestrate** — Token/QPU quota gates (`usage_remaining_seconds >= 25`) & operator confirmation.
-4. **`L3` Evidence (`SYS-024` Claims Firewall)** — Pre-generation check blocking `REFUTED`, `ARTIFACT`, or `NOT_MEASURED` constants ($\theta_{\text{lock}}$, $\Phi=0.7734$, $\tau_0=46\,\mu\text{s}$, 12Q XEB advantage) from positive assertion.
+4. **`L3` Evidence (`SYS-024` Claims Firewall)** — Pre-generation check blocking `REFUTED`, `ARTIFACT`, or `NOT_MEASURED` constants ($\theta_{\text{lock}}$, $\Phi$, $\tau_0=46\,\mu\text{s}$, 12Q XEB advantage) from positive assertion.
 5. **`L4` Propose** — Untrusted model/evolutionary candidate synthesis.
 6. **`L5` Verify (`SYS-025` AST Firewall)** — Fail-closed static `ast.parse` gate rejecting `exec`/`eval`/`compile`/`__import__`/`subprocess`/`os.system` and stub bodies (*documented honestly as a static AST policy gate, not an OS kernel sandbox*).
 7. **`L6` Benchmark** — Deterministic harness evaluation against pre-registered pass/fail criteria and A/A controls.

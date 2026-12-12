@@ -29,6 +29,9 @@ test('anything without one exact byte form is refused', () => {
     [1, , 3],
     { a: undefined },
     { 'caf\u00e9': 1 },
+    'bidi-\u202e-spoof',
+    '\u2066isolated\u2069',
+    '\u200frtl',
   ]
   for (const value of refused) {
     assert.throws(() => canonicalize(value), { name: 'CanonicalizationError' })

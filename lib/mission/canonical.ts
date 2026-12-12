@@ -16,17 +16,23 @@ export const HASH_PREFIX = 'sha256:'
 export const GENESIS_HASH = `${HASH_PREFIX}${'0'.repeat(64)}`
 
 const ASCII_KEY = /^[\x20-\x7e]+$/
+const BIDI_CONTROL = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/
 
 /**
  * Canonical JSON for anything that gets hashed, following the five rules of the OSIRIS
  * canonical JSON spec: UTF-8, object keys sorted, no whitespace, integers and strings only
  * (a float has no single byte form across runtimes), digests written as "sha256:<hex>".
- * Byte-for-byte agreement with the Python implementation has not been tested.
+ * Unicode bidirectional control characters are rejected fail-closed.
  */
 export function canonicalize(value: unknown): string {
   if (value === null) return 'null'
   if (typeof value === 'boolean') return value ? 'true' : 'false'
-  if (typeof value === 'string') return JSON.stringify(value)
+  if (typeof value === 'string') {
+    if (BIDI_CONTROL.test(value)) {
+      throw new CanonicalizationError('Unicode bidirectional control characters cannot be hashed.')
+    }
+    return JSON.stringify(value)
+  }
 
   if (typeof value === 'number') {
     if (!Number.isSafeInteger(value)) {
