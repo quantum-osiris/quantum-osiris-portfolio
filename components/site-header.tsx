@@ -6,12 +6,12 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const NAV = [
+  { href: '/lab', label: 'Digital Lab', matchPrefix: true },
   { href: '/', label: 'Portfolio', matchPrefix: false },
-  { href: '/#hardware-benchmarks', label: 'Benchmarks', matchPrefix: false },
-  { href: '/#scoped-nulls', label: 'Nulls & Audits', matchPrefix: false },
-  { href: '/#runtime-pillars', label: 'Runtime & Repos', matchPrefix: false },
-  { href: '/research', label: 'Research Log', matchPrefix: true },
-  { href: '/activity', label: 'Activity Chain', matchPrefix: true },
+  { href: '/#open-source', label: 'Projects', matchPrefix: false },
+  { href: '/systems', label: 'Systems Map', matchPrefix: true },
+  { href: '/research', label: 'Research', matchPrefix: true },
+  { href: '/#mission-control', label: 'Workbench', matchPrefix: false },
 ] as const
 
 function isCurrent(href: string, matchPrefix: boolean, pathname: string): boolean {

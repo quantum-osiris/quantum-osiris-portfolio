@@ -213,7 +213,7 @@ async function fetchAnonymous(): Promise<RepoFeed> {
   return {
     source: 'rest',
     fetchedAt: new Date().toISOString(),
-    reason: 'GITHUB_TOKEN is not configured, so CI, releases and issue counts are not fetched.',
+    reason: 'No GitHub read token is configured, so CI, releases and issue counts are not fetched.',
     ownerPublicCount: list.length < 100 ? owned.length : null,
     detailed: false,
     repos: repos.filter((repo): repo is LiveRepo => repo !== null),
@@ -222,7 +222,7 @@ async function fetchAnonymous(): Promise<RepoFeed> {
 
 /** Server-only GitHub snapshot. The token is read here and never leaves this module. */
 export async function getRepoFeed(): Promise<RepoFeed> {
-  const token = process.env.GITHUB_TOKEN?.trim()
+  const token = (process.env.GITHUB_TOKEN ?? process.env.GITHUB_ACCESS_TOKEN)?.trim()
   try {
     return token ? await fetchGraphql(token) : await fetchAnonymous()
   } catch (error) {
