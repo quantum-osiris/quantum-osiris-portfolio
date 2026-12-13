@@ -1,6 +1,7 @@
 import { LiveStatusPanel } from '@/components/mission/live-status'
 import { MissionOverview } from '@/components/mission/mission-overview'
 import { WorkspaceLauncher } from '@/components/mission/workspace-launcher'
+import { OpenSourceRepoHub } from '@/components/oss/open-source-repo-hub'
 import { HardwareBenchmarksSection } from '@/components/portfolio/hardware-benchmarks'
 import { PortfolioHero } from '@/components/portfolio/portfolio-hero'
 import { RuntimePillarsSection } from '@/components/portfolio/runtime-pillars-section'
@@ -26,6 +27,10 @@ export default function Page() {
       <RuntimePillarsSection />
 
       <SystemsContextSection />
+
+      <div className="border-t border-border pt-12">
+        <OpenSourceRepoHub />
+      </div>
 
       <section
         id="mission-control"
