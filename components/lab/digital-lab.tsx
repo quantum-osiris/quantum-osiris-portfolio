@@ -30,7 +30,7 @@ const WORKBENCH_LINKS = [
     detail: 'Campaigns, preregistration, nulls, and provenance',
   },
   {
-    href: '/#mission-control',
+    href: '/portfolio#mission-control',
     icon: FolderKanban,
     label: 'Mission Control',
     detail: 'Local browser ledger · operator-owned workbench',
