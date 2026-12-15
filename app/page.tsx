@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { AndroidEdgeShowcase } from '@/components/android-suite/android-edge-showcase'
 import { DigitalLabHome } from '@/components/lab/digital-lab-home'
 
 export const metadata: Metadata = {
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  return <DigitalLabHome />
+  return (
+    <div>
+      <DigitalLabHome />
+      <AndroidEdgeShowcase />
+    </div>
+  )
 }
