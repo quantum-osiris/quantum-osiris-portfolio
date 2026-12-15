@@ -1,32 +1,22 @@
+import type { Metadata } from 'next'
+
+import { AndroidEdgeShowcase } from '@/components/android-suite/android-edge-showcase'
+import { DigitalLabHome } from '@/components/lab/digital-lab-home'
 import { LiveStatusPanel } from '@/components/mission/live-status'
-import { MissionOverview } from '@/components/mission/mission-overview'
-import { WorkspaceLauncher } from '@/components/mission/workspace-launcher'
 import { NodePairingPanel } from '@/components/pairing/node-pairing-panel'
-import { HardwareBenchmarksSection } from '@/components/portfolio/hardware-benchmarks'
-import { PortfolioHero } from '@/components/portfolio/portfolio-hero'
-import { RuntimePillarsSection } from '@/components/portfolio/runtime-pillars-section'
-import { ScopedNullsSection } from '@/components/portfolio/scoped-nulls-section'
-import { SystemsContextSection } from '@/components/portfolio/systems-context-section'
-import { ZenodoProvenanceSection } from '@/components/portfolio/zenodo-provenance-explorer'
-import { Clock } from '@/components/start/clock'
-import { QuickLinks } from '@/components/start/quick-links'
-import { SearchBar } from '@/components/start/search-bar'
 
-export default function Page() {
+export const metadata: Metadata = {
+  title: 'Digital Lab · Projects, Notes & Workbench',
+  description:
+    'Explore the Quantum OSIRIS project map, evidence-led lab notes, and active systems engineering workbench.',
+  alternates: { canonical: '/' },
+}
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col gap-16">
-      <PortfolioHero />
-
-      <HardwareBenchmarksSection />
-
-      <ZenodoProvenanceSection />
-
-      <ScopedNullsSection />
-
-      <RuntimePillarsSection />
-
-      <SystemsContextSection />
-
+    <div>
+      <DigitalLabHome />
+      <AndroidEdgeShowcase />
       <section
         id="mission-control"
         aria-labelledby="mission-control-heading"
@@ -40,28 +30,14 @@ export default function Page() {
             Workstation Mission Control
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Interactive project, hypothesis, and SHA-256 hash-chained activity workspace stored locally in this browser,
-            paired with read-only loopback status from the local OSIRIS engineering node.
+            Pair this browser with the local OSIRIS engineering node over loopback and watch live workstation status.
           </p>
         </div>
-
-        <section
-          aria-label="Time and search"
-          className="grid gap-6 lg:grid-cols-[minmax(0,17rem)_1fr] lg:items-end lg:gap-10"
-        >
-          <Clock />
-          <SearchBar />
-        </section>
-
-        <MissionOverview />
-
-        <section aria-label="Live workstation status" className="flex flex-col gap-6">
-          <NodePairingPanel />
+        <NodePairingPanel />
+        <section aria-label="Live workstation status">
+          <h3 className="mb-3 text-base font-semibold text-foreground">Live workstation view</h3>
           <LiveStatusPanel />
         </section>
-
-        <WorkspaceLauncher />
-        <QuickLinks />
       </section>
     </div>
   )
