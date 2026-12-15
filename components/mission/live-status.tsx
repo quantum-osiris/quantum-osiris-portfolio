@@ -6,71 +6,69 @@ import type { LiveStatus } from "@/lib/mission/live"
 
 const fetcher = (url: string) => fetch(url, { cache: "no-store" }).then((r) => r.json())
 
-function Section({
-  title,
-  available,
-  reason,
-  children,
-}: {
-  title: string
-  available: boolean
-  reason?: string
-  children?: React.ReactNode
-}) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-border bg-card p-4">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{title}</h3>
-        <span
-          className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${available ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}`}
-        >
-          {available ? "LIVE" : "UNAVAILABLE"}
-        </span>
-      </div>
-      {available ? children : <p className="text-xs text-muted-foreground">{reason ?? "source unavailable"}</p>}
+    <section className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
+      <h4 className="text-sm font-semibold text-foreground">{title}</h4>
+      {children}
     </section>
   )
 }
 
-/** Live, read-only view of the workstation: repos, OSIRIS daemon, dnalang, runs. */
+/**
+ * Server-side workstation facts (repos, daemon, dnalang, runs). These only exist when the
+ * portfolio itself runs on the engineering node, so unavailable sources are omitted rather
+ * than shown as errors, and the whole panel disappears on the public deployment.
+ */
 export function LiveStatusPanel() {
   const { data, error } = useSWR<LiveStatus>("/api/live", fetcher, { refreshInterval: 15000 })
-  if (error) return <p className="text-xs text-muted-foreground">Live status endpoint unreachable.</p>
-  if (!data) return <p className="text-xs text-muted-foreground">Loading live status…</p>
-  const { repos, osiris, dnalang, runs } = data
+  if (error || !data) return null
+  const { repos, osiris, dnalang } = data
+  const runs = data.runs?.available && (data.runs.detail?.count ?? 0) > 0 ? data.runs : { available: false as const }
+  if (!repos?.available && !osiris?.available && !dnalang?.available && !runs.available) return null
+
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Section title="Local repositories" available={repos.available} reason={repos.reason}>
-        <ul className="space-y-1 font-mono text-[11px]">
-          {repos.detail?.map((r) => (
-            <li key={r.name} className="flex justify-between gap-2">
-              <span className="truncate">{r.name}</span>
-              <span className="text-muted-foreground">
-                {r.branch ?? "?"}@{r.head ?? "?"}
-                {r.dirty > 0 ? ` · ${r.dirty} dirty` : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section title="OSIRIS daemon (loopback)" available={osiris.available} reason={osiris.reason}>
-        {osiris.detail && (
-          <div className="space-y-1 font-mono text-[11px]">
-            <div>api {osiris.detail.apiVersion ?? "?"} · chain {String(osiris.detail.receipts.chainValid)} · {osiris.detail.receipts.count ?? 0} receipts</div>
-            <div className="text-muted-foreground">claims: {osiris.detail.claims ? "loaded" : "n/a"} · agent tasks: {osiris.detail.agentTasks ? "loaded" : "n/a"}</div>
-          </div>
+    <section aria-labelledby="host-facts-heading" className="flex flex-col gap-3">
+      <h4 id="host-facts-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+        Served from this node
+      </h4>
+      <div className="grid gap-4 md:grid-cols-2">
+        {repos.available && repos.detail && (
+          <Section title="Local repositories">
+            <ul className="flex flex-col gap-1 font-mono text-xs">
+              {repos.detail.map((r) => (
+                <li key={r.name} className="flex justify-between gap-2">
+                  <span className="truncate text-foreground">{r.name}</span>
+                  <span className="text-muted-foreground">
+                    {r.branch ?? "?"}@{r.head ?? "?"}
+                    {r.dirty > 0 ? ` · ${r.dirty} dirty` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Section>
         )}
-      </Section>
-      <Section title="DNA-Lang compiler" available={dnalang.available} reason={dnalang.reason}>
-        {dnalang.detail && (
-          <div className="font-mono text-[11px]">
-            <div>dnalang {dnalang.detail.version ?? "?"} · {dnalang.detail.examples.length} examples ({dnalang.detail.examples.join(", ")})</div>
-          </div>
+        {osiris.available && osiris.detail && (
+          <Section title="OSIRIS daemon">
+            <p className="font-mono text-xs text-foreground">
+              api {osiris.detail.apiVersion ?? "?"} · chain {String(osiris.detail.receipts.chainValid)} ·{" "}
+              {osiris.detail.receipts.count ?? 0} receipts
+            </p>
+          </Section>
         )}
-      </Section>
-      <Section title="Recorded runs" available={runs.available} reason={runs.reason}>
-        {runs.detail && <div className="font-mono text-[11px]">{runs.detail.count} run directories</div>}
-      </Section>
-    </div>
+        {dnalang.available && dnalang.detail && (
+          <Section title="DNA-Lang compiler">
+            <p className="font-mono text-xs text-foreground">
+              dnalang {dnalang.detail.version ?? "?"} · {dnalang.detail.examples.length} examples
+            </p>
+          </Section>
+        )}
+        {runs.available && runs.detail && (
+          <Section title="Recorded runs">
+            <p className="font-mono text-xs text-foreground">{runs.detail.count} run directories</p>
+          </Section>
+        )}
+      </div>
+    </section>
   )
 }

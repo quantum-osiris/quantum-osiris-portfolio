@@ -71,25 +71,4 @@ export const linkGroups: LinkGroup[] = [
   },
 ]
 
-export type Spec = {
-  label: string
-  value: string
-  detail?: string
-}
-
-export const workstation = {
-  hostname: 'LAPTOP-64AMHEOO',
-  os: 'Windows 11 Home 26H2',
-  build: '26300.9974',
-  specs: [
-    { label: 'CPU', value: 'Core Ultra 7 356H', detail: '1.90 GHz base' },
-    { label: 'Memory', value: '32 GB', detail: '31.5 GB usable' },
-    { label: 'GPU', value: 'RTX 5050 Laptop', detail: '8 GB VRAM' },
-    { label: 'iGPU', value: 'Intel Graphics', detail: '128 MB' },
-    { label: 'Storage', value: '120 / 954 GB', detail: '87% free' },
-    { label: 'Input', value: '10-point touch', detail: 'Pen supported' },
-  ] satisfies Spec[],
-  storageUsedPct: Math.round((120 / 954) * 100),
-}
-
 export const principle = 'Models propose. Code decides, measures and records. Governance authorizes.'
