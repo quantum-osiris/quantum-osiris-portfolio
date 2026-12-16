@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { AndroidEdgeShowcase } from '@/components/android-suite/android-edge-showcase'
 import { DigitalLabHome } from '@/components/lab/digital-lab-home'
 import { LiveStatusPanel } from '@/components/mission/live-status'
 import { LoopbackNodeProvider } from '@/components/mission/loopback-context'
@@ -27,6 +28,7 @@ export default function HomePage() {
   return (
     <>
       <DigitalLabHome />
+      <AndroidEdgeShowcase />
       <div className="flex flex-col gap-16">
         <PortfolioHero />
 
