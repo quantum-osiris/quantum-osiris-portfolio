@@ -56,13 +56,12 @@ export interface LiveStatus {
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url))
 const SIBLING_ORG_DIR = path.resolve(MODULE_DIR, "../../..")
-const LEGACY_SCAN_DIR = "/home/osiris/osiris-assessment/work"
 
 export const DEFAULT_SCAN_DIR = existsSync(path.join(SIBLING_ORG_DIR, "dnalang-core"))
   ? SIBLING_ORG_DIR
-  : LEGACY_SCAN_DIR
+  : path.join(os.homedir(), "src", "quantum-osiris")
 export const DEFAULT_DNALANG_DIR = path.join(DEFAULT_SCAN_DIR, "dnalang-core")
-export const DEFAULT_OSIRIS_BASE = "http://127.0.0.1:8765"
+export const DEFAULT_OSIRIS_BASE = "http://127.0.0.1:8788"
 export const MAX_REPOS = 25
 
 function git(dir: string, args: string[]): Promise<string> {

@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Calculator, ExternalLink, FileCheck2, Search } from 'lucide-react'
+import { Calculator, ExternalLink, FileCheck2, Play, Search } from 'lucide-react'
 
-import { canonicalize, sha256Digest } from '@/lib/mission/canonical'
+import { buildQuantumAgentLabReplayUrl, verifyRfc8785PayloadForReplay } from '@/lib/mission/agentlab'
+import type { Rfc8785ReplayVerification } from '@/lib/mission/agentlab'
 import type { ZenodoCategory } from '@/lib/portfolio-data'
 import { PROVENANCE_VERIFICATION_NOTES, ZENODO_DEPOSITS } from '@/lib/portfolio-data'
 import { cn } from '@/lib/utils'
@@ -44,7 +45,7 @@ export function ZenodoProvenanceSection() {
   const [category, setCategory] = useState<'all' | ZenodoCategory>('all')
   const [query, setQuery] = useState('')
   const [manifestInput, setManifestInput] = useState(SAMPLE_MANIFEST_JSON)
-  const [auditOutput, setAuditOutput] = useState<{ canonical: string; sha256: string } | { error: string } | null>(null)
+  const [auditOutput, setAuditOutput] = useState<Rfc8785ReplayVerification | null>(null)
 
   const trimmedQuery = query.trim().toLowerCase()
   const filtered = ZENODO_DEPOSITS.filter((item) => {
@@ -59,14 +60,8 @@ export function ZenodoProvenanceSection() {
   })
 
   async function computeCanonicalDigest() {
-    try {
-      const parsed: unknown = JSON.parse(manifestInput)
-      const canonical = canonicalize(parsed)
-      const sha256 = await sha256Digest(canonical)
-      setAuditOutput({ canonical, sha256 })
-    } catch (err) {
-      setAuditOutput({ error: err instanceof Error ? err.message : 'Invalid JSON input.' })
-    }
+    const result = await verifyRfc8785PayloadForReplay(manifestInput)
+    setAuditOutput(result)
   }
 
   return (
@@ -177,6 +172,29 @@ export function ZenodoProvenanceSection() {
                           <CopyDigestButton value={`sha256:${rec.sha256}`} label={`${rec.versionLabel} SHA-256`} />
                         </div>
                       ) : null}
+                      {rec.replayTarget ? (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                          <a
+                            href={buildQuantumAgentLabReplayUrl(rec.replayTarget)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-mono text-[11px] text-primary underline-offset-4 hover:underline"
+                          >
+                            <Play className="size-3" aria-hidden="true" />
+                            Replay in Lab ↗
+                          </a>
+                          {rec.versionLabel === 'osiris-qdecode v1.1.0' ? (
+                            <a
+                              href={buildQuantumAgentLabReplayUrl(rec.replayTarget)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[11px] text-primary hover:bg-primary/20"
+                            >
+                              Open in Quantum Agent Lab →
+                            </a>
+                          ) : null}
+                        </div>
+                      ) : null}
                     </td>
                   </tr>
                 ))
@@ -239,13 +257,16 @@ export function ZenodoProvenanceSection() {
             <textarea
               rows={7}
               value={manifestInput}
-              onChange={(e) => setManifestInput(e.target.value)}
+              onChange={(e) => {
+                setManifestInput(e.target.value)
+                setAuditOutput(null)
+              }}
               spellCheck={false}
               className={cn(inputClass, 'font-mono text-xs leading-relaxed')}
             />
           </label>
           {auditOutput ? (
-            'error' in auditOutput ? (
+            !auditOutput.ok ? (
               <p role="alert" className="rounded border border-destructive/40 bg-destructive/10 px-3 py-2 font-mono text-xs text-destructive">
                 Rejected: {auditOutput.error}
               </p>
@@ -258,6 +279,15 @@ export function ZenodoProvenanceSection() {
                 <div className="break-all text-[11px] text-muted-foreground">
                   JCS bytes: <span className="text-foreground">{auditOutput.canonical}</span>
                 </div>
+                <a
+                  href={auditOutput.replayUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2.5 py-1 text-primary hover:bg-primary/20"
+                >
+                  <Play className="size-3" aria-hidden="true" />
+                  Replay Verified PCID in Quantum Agent Lab →
+                </a>
               </div>
             )
           ) : null}

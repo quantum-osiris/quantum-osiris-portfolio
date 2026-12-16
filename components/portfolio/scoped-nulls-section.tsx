@@ -1,5 +1,6 @@
-import { AlertTriangle, ExternalLink, ShieldAlert, Workflow } from 'lucide-react'
+import { AlertTriangle, ExternalLink, Play, ShieldAlert, Workflow } from 'lucide-react'
 
+import { buildQuantumAgentLabReplayUrl } from '@/lib/mission/agentlab'
 import type { ForensicAuditRecord } from '@/lib/portfolio-data'
 import { FORENSIC_AUDITS, GOVERNANCE_PIPELINE } from '@/lib/portfolio-data'
 import { cn } from '@/lib/utils'
@@ -65,19 +66,32 @@ export function ScopedNullsSection() {
               </p>
             </div>
 
-            {(audit.doiUrl || audit.digests.length > 0) && (
+            {(audit.doiUrl || audit.replayTarget || audit.digests.length > 0) && (
               <footer className="mt-auto flex flex-col gap-2 border-t border-border pt-3 font-mono text-[11px] text-muted-foreground">
-                {audit.doi && audit.doiUrl ? (
-                  <a
-                    href={audit.doiUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex w-fit items-center gap-1 text-primary underline-offset-4 hover:underline"
-                  >
-                    Published Audit DOI {audit.doi}
-                    <ExternalLink className="size-3" aria-hidden="true" />
-                  </a>
-                ) : null}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {audit.doi && audit.doiUrl ? (
+                    <a
+                      href={audit.doiUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-1 text-primary underline-offset-4 hover:underline"
+                    >
+                      Published Audit DOI {audit.doi}
+                      <ExternalLink className="size-3" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                  {audit.replayTarget ? (
+                    <a
+                      href={buildQuantumAgentLabReplayUrl(audit.replayTarget)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded border border-primary/40 bg-primary/10 px-2 py-0.5 text-primary hover:bg-primary/20"
+                    >
+                      <Play className="size-3" aria-hidden="true" />
+                      Open in Quantum Agent Lab →
+                    </a>
+                  ) : null}
+                </div>
                 {audit.digests.map((d) => (
                   <div key={d.label} className="flex items-center justify-between gap-2">
                     <span className="truncate" title={`sha256:${d.sha256}`}>

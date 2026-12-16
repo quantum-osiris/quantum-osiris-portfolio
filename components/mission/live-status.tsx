@@ -1,76 +1,176 @@
-"use client"
+'use client'
 
-import useSWR from "swr"
+import { useState } from 'react'
+import { Activity, Database, KeyRound, Layers, PlugZap, ShieldCheck, WifiOff } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-import type { LiveStatus } from "@/lib/mission/live"
+import {
+  buildMissionTelemetryCards,
+  LOOPBACK_BASE_URL,
+  LOOPBACK_HOST,
+  summarizeLiveManifestFields,
+} from '@/lib/mission/loopback'
+import type { LoopbackMode, TelemetryCardModel } from '@/lib/mission/loopback'
+import { cn } from '@/lib/utils'
+import { useLoopbackNode } from './loopback-context'
+import { inputClass } from './ui'
 
-const fetcher = (url: string) => fetch(url, { cache: "no-store" }).then((r) => r.json())
-
-function Section({
-  title,
-  available,
-  reason,
-  children,
-}: {
-  title: string
-  available: boolean
-  reason?: string
-  children?: React.ReactNode
-}) {
-  return (
-    <section className="rounded-xl border border-border bg-card p-4">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{title}</h3>
-        <span
-          className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${available ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}`}
-        >
-          {available ? "LIVE" : "UNAVAILABLE"}
-        </span>
-      </div>
-      {available ? children : <p className="text-xs text-muted-foreground">{reason ?? "source unavailable"}</p>}
-    </section>
-  )
+const MODE_BADGE: Record<LoopbackMode, string> = {
+  static: 'border-success/40 bg-success/10 text-success',
+  connecting: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+  live: 'border-primary/40 bg-primary/10 text-primary',
 }
 
-/** Live, read-only view of the workstation: repos, OSIRIS daemon, dnalang, runs. */
+const CARD_ICON: Record<TelemetryCardModel['id'], LucideIcon> = {
+  'canonical-repos': Database,
+  'runtime-mode': ShieldCheck,
+  'dnalang-compiler': Layers,
+  'qpu-corpus': Activity,
+}
+
+/**
+ * Workstation telemetry. Defaults strictly to STATIC EVALUATOR MODE (ARCHIVE VERIFIED)
+ * so zero loopback probes fire on page load; 127.0.0.1:8788 is contacted only when the
+ * operator explicitly clicks "Connect Local Node (127.0.0.1:8788)".
+ */
 export function LiveStatusPanel() {
-  const { data, error } = useSWR<LiveStatus>("/api/live", fetcher, { refreshInterval: 15000 })
-  if (error) return <p className="text-xs text-muted-foreground">Live status endpoint unreachable.</p>
-  if (!data) return <p className="text-xs text-muted-foreground">Loading live status…</p>
-  const { repos, osiris, dnalang, runs } = data
+  const { state, bearerInput, setBearerInput, connect, disconnect } = useLoopbackNode()
+  const [showBearerField, setShowBearerField] = useState(false)
+  const cards = buildMissionTelemetryCards(state)
+  const liveFields = state.manifest ? summarizeLiveManifestFields(state.manifest) : []
+  const tokenVisible = state.requiresToken || showBearerField
+
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Section title="Local repositories" available={repos.available} reason={repos.reason}>
-        <ul className="space-y-1 font-mono text-[11px]">
-          {repos.detail?.map((r) => (
-            <li key={r.name} className="flex justify-between gap-2">
-              <span className="truncate">{r.name}</span>
-              <span className="text-muted-foreground">
-                {r.branch ?? "?"}@{r.head ?? "?"}
-                {r.dirty > 0 ? ` · ${r.dirty} dirty` : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section title="OSIRIS daemon (loopback)" available={osiris.available} reason={osiris.reason}>
-        {osiris.detail && (
-          <div className="space-y-1 font-mono text-[11px]">
-            <div>api {osiris.detail.apiVersion ?? "?"} · chain {String(osiris.detail.receipts.chainValid)} · {osiris.detail.receipts.count ?? 0} receipts</div>
-            <div className="text-muted-foreground">claims: {osiris.detail.claims ? "loaded" : "n/a"} · agent tasks: {osiris.detail.agentTasks ? "loaded" : "n/a"}</div>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={cn('inline-flex rounded border px-2 py-0.5 font-mono text-[11px]', MODE_BADGE[state.mode])}>
+            {state.statusPill}
+          </span>
+          {state.mode === 'static' ? (
+            <span className="font-mono text-[11px] text-muted-foreground">
+              STATIC EVALUATOR MODE (ARCHIVE VERIFIED)
+            </span>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {state.mode !== 'live' && !tokenVisible ? (
+            <button
+              type="button"
+              onClick={() => setShowBearerField(true)}
+              className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-muted-foreground hover:text-foreground"
+            >
+              <KeyRound className="size-3.5" aria-hidden="true" />
+              Pairing token
+            </button>
+          ) : null}
+
+          {state.mode !== 'live' && tokenVisible ? (
+            <div className="flex items-center gap-1.5">
+              <label className="sr-only" htmlFor="osiris-loopback-pairing">
+                Optional bearer pairing token for 127.0.0.1:8788
+              </label>
+              <input
+                id="osiris-loopback-pairing"
+                type="password"
+                value={bearerInput}
+                onChange={(event) => setBearerInput(event.target.value)}
+                placeholder="Optional bearer pairing token"
+                autoComplete="off"
+                spellCheck={false}
+                className={cn(inputClass, 'w-52 py-1.5 font-mono text-xs')}
+              />
+            </div>
+          ) : null}
+
+          {state.mode === 'live' ? (
+            <button
+              type="button"
+              onClick={disconnect}
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 font-mono text-xs text-foreground hover:border-primary/50"
+            >
+              <WifiOff className="size-3.5" aria-hidden="true" />
+              Disconnect (Return to Static Mode)
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={connect}
+              disabled={state.mode === 'connecting'}
+              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 font-mono text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+            >
+              <PlugZap className="size-3.5" aria-hidden="true" />
+              {state.mode === 'connecting' ? 'Connecting…' : `Connect Local Node (${LOOPBACK_HOST})`}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {state.diagnostic ? (
+        <p
+          role="status"
+          className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200"
+        >
+          {state.diagnostic}
+        </p>
+      ) : null}
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {cards.map((card) => {
+          const Icon = CARD_ICON[card.id]
+          const isLiveCard = card.sourceBadge === 'LIVE'
+          return (
+            <section key={card.id} className="rounded-xl border border-border bg-card p-4">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Icon className="size-4 text-primary" aria-hidden="true" />
+                  <h3 className="text-sm font-semibold text-foreground">{card.label}</h3>
+                </div>
+                <span
+                  className={cn(
+                    'rounded border px-1.5 py-0.5 font-mono text-[10px]',
+                    isLiveCard
+                      ? 'border-primary/40 bg-primary/10 text-primary'
+                      : 'border-success/40 bg-success/10 text-success',
+                  )}
+                >
+                  {card.sourceBadge}
+                </span>
+              </div>
+              <p className="font-mono text-sm tabular-nums text-foreground">{card.value}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{card.detail}</p>
+            </section>
+          )
+        })}
+      </div>
+
+      {state.mode === 'live' ? (
+        <section className="rounded-xl border border-primary/40 bg-card p-4">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-foreground">
+              Local Node Manifest ({LOOPBACK_HOST}/v1/manifest)
+            </h3>
+            <span className="rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] text-primary">
+              LIVE
+            </span>
           </div>
-        )}
-      </Section>
-      <Section title="DNA-Lang compiler" available={dnalang.available} reason={dnalang.reason}>
-        {dnalang.detail && (
-          <div className="font-mono text-[11px]">
-            <div>dnalang {dnalang.detail.version ?? "?"} · {dnalang.detail.examples.length} examples ({dnalang.detail.examples.join(", ")})</div>
-          </div>
-        )}
-      </Section>
-      <Section title="Recorded runs" available={runs.available} reason={runs.reason}>
-        {runs.detail && <div className="font-mono text-[11px]">{runs.detail.count} run directories</div>}
-      </Section>
+          {liveFields.length > 0 ? (
+            <dl className="grid grid-cols-2 gap-2 font-mono text-[11px] sm:grid-cols-3">
+              {liveFields.map((field) => (
+                <div key={field.label}>
+                  <dt className="text-muted-foreground">{field.label}</dt>
+                  <dd className="text-foreground">{field.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              Manifest reachable at {LOOPBACK_BASE_URL}; no summary fields were published beyond health confirmation.
+            </p>
+          )}
+        </section>
+      ) : null}
     </div>
   )
 }

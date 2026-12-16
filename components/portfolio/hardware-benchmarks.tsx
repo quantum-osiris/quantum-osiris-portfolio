@@ -1,5 +1,6 @@
-import { Cpu, ExternalLink, Layers, Lock } from 'lucide-react'
+import { Cpu, ExternalLink, Layers, Lock, Play } from 'lucide-react'
 
+import { buildQuantumAgentLabReplayUrl } from '@/lib/mission/agentlab'
 import type { CampaignVerdict, HardwareCampaign } from '@/lib/portfolio-data'
 import { HERON_CAMPAIGNS, OSIRIS_V530_DATASET, QUANTUM_BACKENDS } from '@/lib/portfolio-data'
 import { cn } from '@/lib/utils'
@@ -117,6 +118,15 @@ export function HardwareBenchmarksSection() {
               v5.3.1 Erratum ({OSIRIS_V530_DATASET.erratumDoi})
               <ExternalLink className="size-3.5 text-muted-foreground" aria-hidden="true" />
             </a>
+            <a
+              href={buildQuantumAgentLabReplayUrl(OSIRIS_V530_DATASET.replayTarget)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5 font-mono text-xs text-primary hover:bg-primary/20"
+            >
+              <Play className="size-3.5" aria-hidden="true" />
+              Open in Quantum Agent Lab →
+            </a>
           </div>
         </div>
 
@@ -141,6 +151,20 @@ export function HardwareBenchmarksSection() {
               <div className="mt-auto border-t border-border pt-2 font-mono text-[11px] text-muted-foreground">
                 <div>Jobs: {slice.jobIds.join(', ')}</div>
                 {slice.qpySha256 ? <div className="truncate">QPY sha256:{slice.qpySha256.slice(0, 16)}…</div> : null}
+                <a
+                  href={buildQuantumAgentLabReplayUrl({
+                    campaign: slice.experiment,
+                    doi: OSIRIS_V530_DATASET.doi,
+                    backend: slice.backend,
+                    qpySha256: slice.qpySha256,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1.5 inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline"
+                >
+                  <Play className="size-3" aria-hidden="true" />
+                  Replay in Lab ↗
+                </a>
               </div>
             </div>
           ))}
@@ -231,12 +255,23 @@ function CampaignCard({ campaign }: { campaign: HardwareCampaign }) {
             DOI {campaign.doi}
             <ExternalLink className="size-3" aria-hidden="true" />
           </a>
-          {campaign.preregCommit ? (
-            <span className="inline-flex items-center gap-1">
-              <Lock className="size-3" aria-hidden="true" />
-              prereg {campaign.preregCommit}
-            </span>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={buildQuantumAgentLabReplayUrl(campaign.replayTarget)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded border border-primary/40 bg-primary/10 px-2 py-0.5 text-primary hover:bg-primary/20"
+            >
+              <Play className="size-3" aria-hidden="true" />
+              Open in Quantum Agent Lab →
+            </a>
+            {campaign.preregCommit ? (
+              <span className="inline-flex items-center gap-1">
+                <Lock className="size-3" aria-hidden="true" />
+                prereg {campaign.preregCommit}
+              </span>
+            ) : null}
+          </div>
         </div>
         <div className="truncate" title={campaign.jobIds.join(', ')}>
           IBM Jobs: {campaign.jobIds.join(', ')}

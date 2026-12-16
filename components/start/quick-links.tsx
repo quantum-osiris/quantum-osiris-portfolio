@@ -13,7 +13,7 @@ export function QuickLinks() {
             <h3 className="mb-1 text-sm font-medium text-foreground">{group.title}</h3>
             <ul className="flex flex-col">
               {group.links.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.label}-${link.href}`}>
                   <a
                     href={link.href}
                     target="_blank"
@@ -22,7 +22,9 @@ export function QuickLinks() {
                   >
                     <span className="flex min-w-0 flex-col">
                       <span className="truncate text-sm text-foreground">{link.label}</span>
-                      <span className="truncate font-mono text-xs text-muted-foreground">{link.hint}</span>
+                      <span className="truncate font-mono text-xs text-muted-foreground" title={link.hint}>
+                        {link.hint}
+                      </span>
                     </span>
                     <ArrowUpRight
                       className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -32,6 +34,11 @@ export function QuickLinks() {
                 </li>
               ))}
             </ul>
+            {group.note ? (
+              <p className="mt-1.5 border-t border-border/70 pt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+                {group.note}
+              </p>
+            ) : null}
           </div>
         ))}
       </div>
