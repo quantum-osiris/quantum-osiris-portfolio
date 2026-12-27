@@ -3,9 +3,14 @@ import Link from 'next/link'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 
 import { ResearchView } from '@/components/mission/research-view'
+import { ResearchBoard } from '@/components/research/research-board'
 import { HERON_CAMPAIGNS, OSIRIS_V530_DATASET } from '@/lib/portfolio-data'
 
-export const metadata: Metadata = { title: 'Research Log & Preregistered Archive' }
+export const metadata: Metadata = {
+  title: 'Research Log & Preregistered Archive',
+  description:
+    'Completed research campaigns, formal null results and corrections, and planned 2027 preregistered experiments across IBM Heron r2, BlueQubit, Quantinuum QCCD, and local NCLM substrates.',
+}
 
 export default function ResearchPage() {
   return (
@@ -61,7 +66,22 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <ResearchView />
+      <ResearchBoard />
+
+      <section aria-labelledby="local-workbench-heading" className="flex flex-col gap-4 border-t border-border pt-10">
+        <div className="flex flex-col gap-2">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Operator Workbench · Local Browser Ledger</p>
+          <h2 id="local-workbench-heading" className="text-base font-semibold text-foreground">
+            Local Research Ledger (Interactive Overlay)
+          </h2>
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            The interactive ledger below is stored only in this browser. It starts empty on a fresh visit by design —
+            the deterministic program board above is the published record. Use this overlay to draft your own programs,
+            hypotheses, and experiments, or to review records proposed from your reports.
+          </p>
+        </div>
+        <ResearchView />
+      </section>
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { AndroidDownloadStrip } from '@/components/android-hub/android-download-strip'
 import { DigitalLabHome } from '@/components/lab/digital-lab-home'
 import { LiveStatusPanel } from '@/components/mission/live-status'
 import { NodePairingPanel } from '@/components/pairing/node-pairing-panel'
@@ -7,6 +8,7 @@ import { LoopbackNodeProvider } from '@/components/mission/loopback-context'
 import { MissionOverview } from '@/components/mission/mission-overview'
 import { WorkspaceLauncher } from '@/components/mission/workspace-launcher'
 import { HardwareBenchmarksSection } from '@/components/portfolio/hardware-benchmarks'
+import { HorusConsolidationSection } from '@/components/portfolio/horus-consolidation-section'
 import { PortfolioHero } from '@/components/portfolio/portfolio-hero'
 import { RuntimePillarsSection } from '@/components/portfolio/runtime-pillars-section'
 import { ScopedNullsSection } from '@/components/portfolio/scoped-nulls-section'
@@ -16,6 +18,7 @@ import { Clock } from '@/components/start/clock'
 import { QuickLinks } from '@/components/start/quick-links'
 import { SearchBar } from '@/components/start/search-bar'
 import { WorkstationCard } from '@/components/start/workstation-card'
+import { currentPublicEnv, resolveReleaseCards } from '@/lib/android-hub-data'
 
 export const metadata: Metadata = {
   title: 'Digital Lab · Projects, Notes & Workbench',
@@ -25,6 +28,8 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
+  const androidReleases = resolveReleaseCards(currentPublicEnv())
+
   return (
     <>
       <DigitalLabHome />
@@ -38,6 +43,10 @@ export default function HomePage() {
         <ScopedNullsSection />
 
         <RuntimePillarsSection />
+
+        <HorusConsolidationSection />
+
+        <AndroidDownloadStrip cards={androidReleases} />
 
         <SystemsContextSection />
 

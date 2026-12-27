@@ -29,6 +29,25 @@ export interface CatalogRepo {
 export const REPO_CATALOG: readonly CatalogRepo[] = [
   {
     owner: GITHUB_OWNER,
+    name: 'horus',
+    persona: 'try-install',
+    milestones: [
+      {
+        label: 'HORUS unified runtime · zero-dependency core · Rich/Textual TUI · 3-window receipt-verified orchestration (consolidates osiris-cli)',
+        declared: 'CLAIMED',
+        execution: null,
+        anchor: null,
+      },
+      {
+        label: 'THOTH evaluation/course/authorship subsystems · cgroup-hardened sandbox · fail-closed OCCR capability governance',
+        declared: 'CLAIMED',
+        execution: null,
+        anchor: null,
+      },
+    ],
+  },
+  {
+    owner: GITHUB_OWNER,
     name: 'osiris-cli',
     persona: 'try-install',
     milestones: [

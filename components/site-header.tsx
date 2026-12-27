@@ -11,6 +11,8 @@ const NAV = [
   { href: '/portfolio#open-source', label: 'Projects', matchPrefix: false },
   { href: '/systems', label: 'Systems Map', matchPrefix: true },
   { href: '/research', label: 'Research', matchPrefix: true },
+  { href: '/mission-control', label: 'Mission Control', matchPrefix: true },
+  { href: '/android', label: 'Android', matchPrefix: true },
   { href: '/portfolio#mission-control', label: 'Workbench', matchPrefix: false },
 ] as const
 
