@@ -9,6 +9,12 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // v0-cms reads `.v0-cms` with `fs`, which file tracing cannot see, so deployed functions
+  // lack the content unless it is listed here. `/` needs it at runtime: its GitHub feed fetch
+  // makes it ISR, and without the content the first revalidation caches a 404 over the page.
+  outputFileTracingIncludes: {
+    '/*': ['./.v0-cms/**/*.md'],
+  },
   async headers() {
     return [
       {
