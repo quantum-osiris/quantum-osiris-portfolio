@@ -5,7 +5,7 @@ import { CiBadge, ExecutionBadge, TierGate } from './evidence-badges'
 
 const PRESENCE_NOTE: Record<RepoView['presence'], string | null> = {
   live: null,
-  'catalog-only': 'GitHub could not be reached, so its current state is not shown.',
+  'catalog-only': null, // Said once, above the list.
   missing: 'Not public on GitHub yet.',
 }
 
