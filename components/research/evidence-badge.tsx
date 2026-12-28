@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 const BADGE_TONE: Record<EvidenceBadge, string> = {
   PUBLISHED: 'border-success/40 bg-success/10 text-success',
   HARDWARE_VALIDATED: 'border-success/40 bg-success/10 text-success',
-  HARDWARE_UNVALIDATED: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+  HARDWARE_UNVALIDATED: 'border-partial/50 bg-partial/10 text-partial',
   PREREGISTERED: 'border-primary/40 bg-primary/10 text-primary',
   SIMULATION: 'border-border bg-secondary text-foreground',
   DRY_RUN: 'border-dashed border-muted-foreground/50 text-muted-foreground',
@@ -28,7 +28,7 @@ export function EvidenceBadgeTag({ badge }: { badge: EvidenceBadge }) {
     <span
       title={BADGE_DESCRIPTION[badge]}
       className={cn(
-        'inline-flex w-fit shrink-0 items-center rounded border px-1.5 py-0.5 font-mono text-[10px] leading-4',
+        'inline-flex w-fit shrink-0 items-center rounded border px-1.5 py-0.5 text-sm leading-4',
         BADGE_TONE[badge],
       )}
     >

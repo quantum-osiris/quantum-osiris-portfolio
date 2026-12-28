@@ -149,7 +149,7 @@ function ExperimentForm({ doc, programId }: { doc: MissionDoc; programId: string
           </select>
         </Field>
       </div>
-      <p className="-mt-2 text-xs leading-relaxed text-muted-foreground">
+      <p className="-mt-2 text-sm leading-relaxed text-muted-foreground">
         {EXECUTION_CLASS_LABEL[executionClass]}: {EXECUTION_CLASS_MEANING[executionClass].toLowerCase()}.
       </p>
 
@@ -182,7 +182,7 @@ function ExperimentForm({ doc, programId }: { doc: MissionDoc; programId: string
 
       <div className="flex flex-col gap-2">
         <SubHeading>Evidence</SubHeading>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           A verdict can only rest on an experiment that has evidence attached.
         </p>
         <EvidenceEditor items={evidence} onAdd={attach} onRemove={detach} />
@@ -227,7 +227,7 @@ function ExperimentDetail({ doc, experiment, readOnly }: { doc: MissionDoc; expe
             {isConfirmatory(experiment, hypothesis) ? 'Confirmatory' : 'Exploratory'}
           </Tag>
         ) : null}
-        <span className="font-mono text-xs text-muted-foreground">
+        <span className="text-sm text-muted-foreground">
           Ran {formatInstant(experiment.ranAt)}, recorded {formatInstant(experiment.createdAt)}
         </span>
       </div>

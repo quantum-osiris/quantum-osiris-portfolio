@@ -33,7 +33,8 @@ export function ResearchView() {
   return (
     <div className="flex flex-col gap-10">
       <PageTitle
-        title="Research"
+        as="h2"
+        title="Research drafts in this browser"
         lead="Programs, their hypotheses and the experiments run for them. A verdict needs an experiment with evidence behind it, and only runs made after a hypothesis is pre-registered count as confirmatory."
         action={
           <Button type="button" onClick={() => setCreating(true)}>
@@ -62,7 +63,7 @@ export function ResearchView() {
             type="button"
             aria-expanded={showArchived}
             onClick={() => setShowArchived((shown) => !shown)}
-            className="w-fit font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="w-fit text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             {showArchived ? 'Hide' : 'Show'} archived ({archived.length})
           </button>
@@ -108,7 +109,7 @@ function ProgramCard({ doc, view }: { doc: MissionDoc; view: ProgramView }) {
           {program.question ? (
             <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{program.question}</p>
           ) : null}
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
             {project ? (
               <Link
                 href={`/projects/${encodeURIComponent(project.id)}`}
@@ -176,7 +177,7 @@ function ProgramCard({ doc, view }: { doc: MissionDoc; view: ProgramView }) {
           Hypotheses
         </SubHeading>
         {hypotheses.length === 0 ? (
-          <p className="text-xs text-muted-foreground">None yet.</p>
+          <p className="text-sm text-muted-foreground">None yet.</p>
         ) : (
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
             {hypotheses.map((hypothesis) => (
@@ -218,7 +219,7 @@ function ProgramCard({ doc, view }: { doc: MissionDoc; view: ProgramView }) {
           Experiments
         </SubHeading>
         {experiments.length === 0 ? (
-          <p className="text-xs text-muted-foreground">None recorded.</p>
+          <p className="text-sm text-muted-foreground">None recorded.</p>
         ) : (
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
             {experiments.map((experiment) => {
@@ -234,7 +235,7 @@ function ProgramCard({ doc, view }: { doc: MissionDoc; view: ProgramView }) {
                     {experiment.title}
                   </button>
                   <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs text-muted-foreground">{formatInstant(experiment.ranAt)}</span>
+                    <span className="text-sm text-muted-foreground">{formatInstant(experiment.ranAt)}</span>
                     <ExecutionClassBadge executionClass={experiment.executionClass} />
                     {withdrawn ? (
                       <Tag>Withdrawn</Tag>
@@ -243,7 +244,7 @@ function ProgramCard({ doc, view }: { doc: MissionDoc; view: ProgramView }) {
                         {isConfirmatory(experiment, hypothesis) ? 'Confirmatory' : 'Exploratory'}
                       </Tag>
                     ) : null}
-                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
                       <Paperclip className="size-3" aria-hidden="true" />
                       <span className="sr-only">Evidence attached:</span>
                       {experiment.evidence.length}

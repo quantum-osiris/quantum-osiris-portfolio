@@ -11,17 +11,17 @@ import { formatInstant, plural, shortHash } from './format'
 import { EmptyNote, SectionHeading } from './ui'
 
 export function ChainStatus({ report }: { report: ChainReport | undefined }) {
-  if (!report) return <p className="font-mono text-xs text-muted-foreground">Checking the log…</p>
+  if (!report) return <p className="text-sm text-muted-foreground">Checking the log…</p>
   if (!report.ok) {
     return (
-      <p role="alert" className="text-xs leading-relaxed text-destructive">
+      <p role="alert" className="text-sm leading-relaxed text-destructive">
         The log failed its check. {report.reason}
       </p>
     )
   }
-  if (report.head === null) return <p className="font-mono text-xs text-muted-foreground">No entries to check yet.</p>
+  if (report.head === null) return <p className="text-sm text-muted-foreground">No entries to check yet.</p>
   return (
-    <p className="font-mono text-xs text-muted-foreground">
+    <p className="text-sm text-muted-foreground">
       {plural(report.length, 'entry', 'entries')} re-hashed, all match. Head{' '}
       <span className="text-foreground" title={report.head}>
         {shortHash(report.head)}
@@ -49,7 +49,7 @@ export function ActivityFeed({ doc, headingId, title, projectId, limit = 8 }: Ac
         action={
           <Link
             href="/activity"
-            className="font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             Full log
           </Link>
@@ -71,12 +71,12 @@ export function ActivityFeed({ doc, headingId, title, projectId, limit = 8 }: Ac
                     <span className="text-muted-foreground">{`: ${entry.subject_title}`}</span>
                   ) : null}
                 </p>
-                <time dateTime={entry.at} className="shrink-0 font-mono text-xs text-muted-foreground">
+                <time dateTime={entry.at} className="shrink-0 font-mono text-sm text-muted-foreground">
                   {formatInstant(entry.at)}
                 </time>
               </div>
               {entry.detail ? (
-                <p className="line-clamp-2 whitespace-pre-line text-xs leading-relaxed text-muted-foreground">
+                <p className="line-clamp-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
                   {entry.detail}
                 </p>
               ) : null}

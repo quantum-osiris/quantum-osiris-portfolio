@@ -124,45 +124,67 @@ const zenodo = (doi: string): ResearchLink => ({ label: `Zenodo ${doi}`, href: `
 export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
   {
     id: 'pauli-weight-truncation-replication',
-    title: 'Pauli-Weight Truncation & HORUS Circuit Replication Studies (Dec 2026)',
+    title: 'Kicked Ising and toric-code circuits on BlueQubit',
     status: 'completed',
     statusLabel: 'COMPLETED · PUBLISHED',
     tracks: ['Compilation & Provenance'],
     substrates: ['BlueQubit'],
-    badges: ['PUBLISHED'],
+    badges: ['PUBLISHED', 'SIMULATION', 'NULL_OR_CORRECTION'],
     summary:
-      'Open-replication studies auditing Pauli-weight truncation convergence and sample-count bounds, with BlueQubit job-count reconciliation and a 2570/2570 benchmark score on BlueQubit’s Peaked Portal. Circuits orchestrated through the HORUS runtime.',
+      'Two small circuit studies written in DNA-Lang. Both effects are clear in simulation, and neither was resolved on the quantum device they were later run on. The Peaked Portal contest entry is listed here too.',
     hypotheses: [
       {
         id: 'pwt-h1',
-        statement:
-          'Pauli-weight truncation converges with auditable sample-count bounds, and independent HORUS-orchestrated replication reproduces the published job counts.',
-        badges: ['PUBLISHED'],
-        verdict: 'SUPPORTED (open replication published)',
+        statement: 'The effects seen in simulation can also be measured on a quantum device.',
+        badges: ['PUBLISHED', 'NULL_OR_CORRECTION'],
+        verdict: 'NOT RESOLVED in either experiment',
       },
     ],
     experiments: [
       {
-        id: 'pwt-preprint-convergence',
-        title: 'Pauli-Weight Truncation Convergence & Sample-Count Bounds Audit',
+        id: 'kicked-ising-simulation',
+        title: 'Operator sectors in a kicked Ising chain, simulated',
         status: 'completed',
-        statusLabel: 'PUBLISHED',
-        badges: ['PUBLISHED'],
+        statusLabel: 'PUBLISHED · SIMULATION',
+        badges: ['PUBLISHED', 'SIMULATION'],
         summary:
-          'Open-replication Zenodo preprint auditing truncation convergence behavior and deriving sample-count bounds for truncated Pauli-path estimation.',
-        metrics: ['Open replication preprint'],
+          'Two nine-spin chains with nearly equal Pauli weight, 6.413 and 6.406 sites, carry that weight in different kinds of operator.',
+        metrics: ['11 circuits', '360,448 simulated shots'],
         links: [zenodo('10.5281/zenodo.25501448')],
       },
       {
-        id: 'pwt-horus-replication',
-        title: 'HORUS Circuit Replication Study & BlueQubit Job-Count Reconciliation',
+        id: 'toric-loop-simulation',
+        title: 'Loop interference on a 19-qubit toric-code circuit, simulated',
         status: 'completed',
-        statusLabel: 'PUBLISHED',
-        badges: ['PUBLISHED'],
-        summary:
-          'Independent replication of the circuit families under HORUS orchestration with full job-count reconciliation against BlueQubit submission records.',
-        metrics: ['2570/2570 · BlueQubit Peaked Portal benchmark score'],
+        statusLabel: 'PUBLISHED · SIMULATION',
+        badges: ['PUBLISHED', 'SIMULATION'],
+        summary: 'The number of edges two loops share, odd or even, sets the phase of a controlled logical string.',
+        metrics: ['11 circuits', '360,448 simulated shots'],
         links: [zenodo('10.5281/zenodo.25501458')],
+      },
+      {
+        id: 'peaked-portal',
+        title: 'BlueQubit Peaked Portal contest',
+        status: 'completed',
+        statusLabel: 'SIMULATION',
+        badges: ['SIMULATION'],
+        summary: 'All 12 problems solved with classical simulation. No quantum computer was used.',
+        metrics: ['2570/2570 points'],
+        links: [],
+      },
+      {
+        id: 'bluequbit-kicked-ising-toric',
+        title: 'Kicked Ising and toric-code circuits on a BlueQubit device',
+        status: 'completed',
+        statusLabel: 'PUBLISHED · NO EFFECT FOUND',
+        badges: ['PUBLISHED', 'HARDWARE_VALIDATED', 'NULL_OR_CORRECTION'],
+        summary:
+          'Eleven circuits each at 1,000 shots, on a device whose chip the provider does not name. The effects that simulation predicts were not resolved in either experiment.',
+        metrics: ['22 circuits', '22,000 shots'],
+        links: [
+          { label: 'Kicked Ising result', href: '/results/kicked-ising-operator-weight' },
+          { label: 'Toric loop result', href: '/results/toric-loop-interference' },
+        ],
       },
     ],
     links: [zenodo('10.5281/zenodo.25501448'), zenodo('10.5281/zenodo.25501458')],
@@ -176,7 +198,7 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
     substrates: ['IBM Heron r2'],
     badges: ['PUBLISHED', 'HARDWARE_VALIDATED', 'NULL_OR_CORRECTION'],
     summary:
-      'Physical-QPU corpus across ibm_fez, ibm_marrakesh, ibm_kingston, ibm_torino, and ibm_pittsburgh: topology-native spanning-tree GHZ preparation, distance-7 repetition-code memory, dark-port/echo channel characterization, multi-qubit dynamical decoupling and crosstalk, QPE period-finding, and error-mitigated kernel benchmarks. Adverse baselines are published alongside positive results.',
+      'Runs on ibm_fez, ibm_marrakesh and ibm_kingston: GHZ states fitted to the chip wiring, distance-7 repetition-code memory, dynamical decoupling and crosstalk, and small phase-estimation circuits. Adverse results are published beside the positive ones.',
     hypotheses: [
       {
         id: 'heron-h1',
@@ -196,24 +218,27 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
     experiments: [
       {
         id: 'heron-ghz-rep7',
-        title: 'Topology-Native Spanning-Tree GHZ Preparation & Distance-7 Repetition-Code Memory',
+        title: 'GHZ states fitted to the chip, and distance-7 repetition codes',
         status: 'completed',
         statusLabel: 'HARDWARE_VALIDATED',
         badges: ['HARDWARE_VALIDATED', 'NULL_OR_CORRECTION'],
         summary:
-          'Paired per-PUB analysis across the Heron r2 fleet. The adverse dynamical-decoupling baseline delta (+6.4pp, sign-flip p = 5e-5) is surfaced transparently next to the positive memory results rather than excluded.',
+          'On ibm_kingston the error fell more than threefold at each step from distance 3 to 7. On ibm_fez a day later, decoupling pulses raised the error of a code of the same length by 6.4 points.',
         metrics: ['+6.4pp adverse DD baseline delta', 'sign-flip p = 5e-5'],
-        links: [],
+        links: [
+          { label: 'Distance 7 on ibm_kingston', href: '/results/distance-7-repetition-kingston' },
+          { label: 'The adverse run on ibm_fez', href: '/results/decoupling-made-errors-worse' },
+        ],
       },
       {
         id: 'heron-dark-port-echo',
-        title: 'Dark Port & Echo Protocols — Quantum Channel / Echo Characterization',
+        title: 'Dark port and echo demonstrations',
         status: 'completed',
-        statusLabel: 'HARDWARE_VALIDATED',
-        badges: ['HARDWARE_VALIDATED'],
+        statusLabel: 'SIMULATION',
+        badges: ['SIMULATION'],
         summary:
-          'Hardware-executed quantum channel and echo characterizations with interactive workbench pages on quantumagentlab.com.',
-        metrics: ['Hardware-executed on IBM Heron r2'],
+          'Interactive pages in Quantum Agent Lab that run on a simulator and can be replayed in the browser. Neither page runs or reports an IBM hardware experiment.',
+        metrics: ['Simulator only'],
         links: [
           { label: 'quantumagentlab.com/research/dark-port', href: 'https://quantumagentlab.com/research/dark-port' },
           { label: 'quantumagentlab.com/research/echo', href: 'https://quantumagentlab.com/research/echo' },
@@ -254,43 +279,35 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
       },
       {
         id: 'heron-qpe-benchmarks',
-        title: 'QPE Period-Finding & Unitary Benchmarks',
+        title: 'Circuits over the 24-element binary tetrahedral group',
         status: 'completed',
-        statusLabel: 'PUBLISHED · HARDWARE_VALIDATED',
-        badges: ['PUBLISHED', 'HARDWARE_VALIDATED'],
-        summary: 'Quantum phase estimation period-finding and unitary benchmark deposits on Heron r2 backends.',
-        metrics: ['Two published deposits'],
+        statusLabel: 'PUBLISHED',
+        badges: ['PUBLISHED', 'HARDWARE_VALIDATED', 'SIMULATION'],
+        summary:
+          'Two deposits. The first builds group multiplication and a Fourier transform, and is checked in simulation only. The second runs one plaquette of a lattice gauge theory on ibm_fez.',
+        metrics: ['Second deposit: 61,440 shots, 19 s of processor time'],
         links: [zenodo('10.5281/zenodo.24520738'), zenodo('10.5281/zenodo.24525501')],
       },
       {
-        id: 'heron-kicked-ising-toric',
-        title: '22-Circuit Kicked Ising & Toric-Code Studies',
-        status: 'completed',
-        statusLabel: 'HARDWARE_VALIDATED',
-        badges: ['HARDWARE_VALIDATED'],
-        summary: 'Twenty-two-circuit hardware study of Kicked Ising dynamics and toric-code structures on Heron r2.',
-        metrics: ['22 circuits'],
-        links: [],
-      },
-      {
         id: 'heron-star-consensus',
-        title: '10-Qubit Star Topology Consensus',
-        status: 'completed',
-        statusLabel: 'HARDWARE_VALIDATED',
-        badges: ['HARDWARE_VALIDATED'],
-        summary: 'Ten-qubit star-topology consensus experiment executed on Heron r2 hardware.',
-        metrics: ['10 qubits'],
+        title: '10-qubit star-topology consensus',
+        status: 'active',
+        statusLabel: 'NO PUBLIC RECORD',
+        badges: ['HARDWARE_UNVALIDATED'],
+        summary:
+          'This page used to say it ran on Heron r2 hardware. No job ID, data file or deposit was found to support that, so it is not counted as a result until one is linked.',
+        metrics: ['No record linked'],
         links: [],
       },
       {
         id: 'heron-qbyte-rotor',
-        title: '7-Qubit QByte Rotor-Fused Kernels with M3 / ZNE',
-        status: 'completed',
-        statusLabel: 'HARDWARE_VALIDATED',
-        badges: ['HARDWARE_VALIDATED'],
+        title: '7-qubit QByte rotor kernels with M3 and ZNE',
+        status: 'active',
+        statusLabel: 'NO PUBLIC RECORD',
+        badges: ['HARDWARE_UNVALIDATED'],
         summary:
-          'Seven-qubit QByte rotor-fused kernel benchmarks with M3 measurement mitigation and zero-noise extrapolation (ZNE) error mitigation.',
-        metrics: ['7 qubits · M3 + ZNE'],
+          'This page used to say it was benchmarked on Heron r2 hardware. No job ID, data file or deposit was found to support that, so it is not counted as a result until one is linked.',
+        metrics: ['No record linked'],
         links: [],
       },
     ],
@@ -309,29 +326,34 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
     statusLabel: 'ACTIVE · LOCAL EVALUATION',
     tracks: ['Runtime & Governance'],
     substrates: ['Local / NCLM'],
-    badges: ['PUBLISHED'],
+    badges: ['PUBLISHED', 'NULL_OR_CORRECTION'],
     summary:
-      'Non-Causal Living Language Model (NCLM) online speaking-gate verification, OSIRIS × CyberContext deterministic BEIR/SciFact evaluation capsules, and regression-enforced /code task repairs. Local CPU evaluation — no QPU shots are claimed in this program.',
+      'The NCLM byte-level model and the gate that keeps it silent, OSIRIS × CyberContext retrieval runs that can be replayed, and code repairs that must fail before the fix and pass after. All of it runs on local computers.',
     hypotheses: [
       {
         id: 'nclm-h1',
         statement:
-          'The NCLM speaking gate verifies online at ≤ 2.0 bits/byte across 30/30 held-out exchanges while strictly beating the byte-unigram baseline.',
-        badges: ['PUBLISHED'],
-        verdict: 'VERIFIED ONLINE (30/30 held-out exchanges)',
+          'NCLM averages 2.0 bits/byte or less over 30 consecutive held-out exchanges while beating a byte-unigram baseline.',
+        badges: ['PUBLISHED', 'NULL_OR_CORRECTION'],
+        verdict: 'NOT MET. The best held-out chat score on record is 3.51 bits/byte, from an ordinary transformer, so the gate stays closed.',
       },
     ],
     experiments: [
       {
         id: 'nclm-speaking-gate',
-        title: 'NCLM Online Speaking-Gate Verification',
-        status: 'completed',
-        statusLabel: 'PUBLISHED · LOCAL EVALUATION',
-        badges: ['PUBLISHED'],
+        title: 'NCLM speaking gate',
+        status: 'active',
+        statusLabel: 'GATE CLOSED',
+        badges: ['PUBLISHED', 'NULL_OR_CORRECTION'],
         summary:
-          'Online speaking-gate verification at ≤ 2.0 bits/byte across 30/30 held-out exchanges, strictly beating the unigram baseline. Held-out exchanges are never used for gradient updates.',
-        metrics: ['≤ 2.0 bits/byte', '30/30 held-out exchanges'],
-        links: [],
+          'The model may answer only after 30 held-out exchanges in a row average 2.0 bits/byte or less. It has not reached that, so it stays silent. Held-out exchanges are never used for training.',
+        metrics: ['Needs 2.0 bits/byte', 'Best on record 3.51 bits/byte'],
+        links: [
+          {
+            label: 'NCLM-SCALE-1 result',
+            href: 'https://github.com/quantum-osiris/osiris-cli/blob/main/experiments/nclm_scale1/RESULT.md',
+          },
+        ],
       },
       {
         id: 'cybercontext-beir-scifact',
@@ -386,7 +408,7 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
         summary:
           'AETERNA-PORTA is locked as SIMULATOR_NULL_RESULT under governance amendment v51.843. Quarantined scripts carry SHA-256 tombstones; synthetic ledger rows were reclassified from MEASURED to SIMULATED.',
         metrics: ['C-000124 · amendment v51.843'],
-        links: [{ label: 'Scoped nulls & forensic audits (homepage)', href: '/#scoped-nulls' }],
+        links: [{ label: 'Corrections', href: '/corrections' }],
       },
       {
         id: 'adverse-dd-overhead',
@@ -400,7 +422,7 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
         links: [{ label: 'Heron r2 corpus program', href: '/research#program-heron-r2-entanglement-qec-corpus' }],
       },
     ],
-    links: [{ label: 'Scoped nulls & forensic audits (homepage)', href: '/#scoped-nulls' }],
+    links: [{ label: 'Corrections', href: '/corrections' }],
   },
   {
     id: 'w8l1-bivariate-bicycle-qldpc',

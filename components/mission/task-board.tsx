@@ -69,10 +69,10 @@ export function TaskBoard({ doc, project }: { doc: MissionDoc; project: Project 
             <div key={status} className="flex flex-col gap-3 rounded-lg border border-border bg-card/60 p-3">
               <h3 id={headingId} className="flex items-center justify-between px-1 text-sm font-medium text-foreground">
                 {STATUS_LABEL[status]}
-                <span className="font-mono text-xs font-normal text-muted-foreground">{column.length}</span>
+                <span className="text-sm font-normal text-muted-foreground">{column.length}</span>
               </h3>
               {column.length === 0 ? (
-                <p className="px-1 pb-2 text-xs text-muted-foreground">{EMPTY_COLUMN[status]}</p>
+                <p className="px-1 pb-2 text-sm text-muted-foreground">{EMPTY_COLUMN[status]}</p>
               ) : (
                 <ul aria-labelledby={headingId} className="flex flex-col gap-2">
                   {column.map((task) => (
@@ -120,13 +120,13 @@ function TaskCard({ task, milestone, readOnly, onOpen }: TaskCardProps) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <GovernanceBadge state={governanceState(task)} />
         {milestone ? (
-          <span className="inline-flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+          <span className="inline-flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
             <Flag className="size-3 shrink-0" aria-hidden="true" />
             <span className="truncate">{milestone.title}</span>
           </span>
         ) : null}
         {task.evidence.length > 0 ? (
-          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
             <Paperclip className="size-3" aria-hidden="true" />
             <span className="sr-only">Evidence attached:</span>
             {task.evidence.length}

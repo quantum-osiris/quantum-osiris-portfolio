@@ -28,10 +28,10 @@ export function Clock() {
 
   return (
     <div className="flex flex-col gap-1">
-      <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         {now ? greetingFor(now.getHours()) : '\u00a0'}, Devin
       </p>
-      <p className="font-mono text-5xl font-medium tabular-nums tracking-tight text-foreground md:text-6xl">
+      <p className="text-5xl font-medium tabular-nums tracking-tight text-foreground md:text-6xl">
         <time dateTime={now?.toISOString()} suppressHydrationWarning>
           {time}
         </time>

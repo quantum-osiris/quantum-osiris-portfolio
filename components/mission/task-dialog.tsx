@@ -87,7 +87,7 @@ function StatePanel({ task, readOnly }: { task: Task; readOnly: boolean }) {
       </div>
 
       {readOnly ? (
-        <p className="text-xs text-muted-foreground">This project is archived, so the task cannot be changed.</p>
+        <p className="text-sm text-muted-foreground">This project is archived, so the task cannot be changed.</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {state === 'proposed' ? (
@@ -224,7 +224,7 @@ function TaskFields({ doc, projectId, task, readOnly = false }: TaskFieldsProps)
           />
           <span>
             Record as a proposal
-            <span className="block text-xs text-muted-foreground">
+            <span className="block text-sm text-muted-foreground">
               It will wait for your approval before work can start. Leave unticked to approve it now.
             </span>
           </span>
@@ -261,7 +261,7 @@ function TaskEvidence({ task, readOnly }: { task: Task; readOnly: boolean }) {
   return (
     <section className="flex flex-col gap-3 border-t border-border pt-5">
       <SubHeading>Evidence</SubHeading>
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         Something that can be checked: a link, a commit, a file hash, a log path or a receipt.
       </p>
       <EvidenceEditor
@@ -297,7 +297,7 @@ function VerificationPanel({ task, readOnly }: { task: Task; readOnly: boolean }
     return (
       <section className="flex flex-col gap-3 border-t border-border pt-5">
         <SubHeading>Verification</SubHeading>
-        <p className="text-xs text-muted-foreground">What was checked, {formatInstant(task.verifiedAt)}:</p>
+        <p className="text-sm text-muted-foreground">What was checked, {formatInstant(task.verifiedAt)}:</p>
         <p className="whitespace-pre-line rounded-md border border-success/40 bg-success/10 px-3 py-2 text-sm leading-relaxed text-foreground">
           {task.verificationNote}
         </p>
@@ -337,7 +337,7 @@ function VerificationPanel({ task, readOnly }: { task: Task; readOnly: boolean }
     <section className="flex flex-col gap-3 border-t border-border pt-5">
       <SubHeading>Verification</SubHeading>
       {readOnly ? (
-        <p className="text-xs text-muted-foreground">Not verified.</p>
+        <p className="text-sm text-muted-foreground">Not verified.</p>
       ) : (
         <form onSubmit={verify} className="flex flex-col gap-3">
           <Field
@@ -354,7 +354,7 @@ function VerificationPanel({ task, readOnly }: { task: Task; readOnly: boolean }
               disabled={!guard.ok}
             />
           </Field>
-          {guard.ok ? null : <p className="text-xs leading-relaxed text-muted-foreground">{guard.reason}</p>}
+          {guard.ok ? null : <p className="text-sm leading-relaxed text-muted-foreground">{guard.reason}</p>}
           <Button type="submit" size="sm" className="self-start" disabled={!guard.ok || pending}>
             <ShieldCheck aria-hidden="true" />
             Verify

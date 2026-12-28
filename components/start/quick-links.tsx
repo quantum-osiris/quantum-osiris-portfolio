@@ -4,7 +4,7 @@ import { linkGroups } from '@/lib/start-data'
 export function QuickLinks() {
   return (
     <section aria-labelledby="links-heading" className="flex flex-col gap-4">
-      <h2 id="links-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <h2 id="links-heading" className="text-xl font-bold">
         Links
       </h2>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
@@ -22,7 +22,7 @@ export function QuickLinks() {
                   >
                     <span className="flex min-w-0 flex-col">
                       <span className="truncate text-sm text-foreground">{link.label}</span>
-                      <span className="truncate font-mono text-xs text-muted-foreground" title={link.hint}>
+                      <span className="truncate text-sm text-muted-foreground" title={link.hint}>
                         {link.hint}
                       </span>
                     </span>
@@ -35,7 +35,7 @@ export function QuickLinks() {
               ))}
             </ul>
             {group.note ? (
-              <p className="mt-1.5 border-t border-border/70 pt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 border-t border-border/70 pt-1.5 text-sm leading-relaxed text-muted-foreground">
                 {group.note}
               </p>
             ) : null}

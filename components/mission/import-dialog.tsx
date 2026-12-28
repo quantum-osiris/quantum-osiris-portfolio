@@ -30,11 +30,11 @@ function ImportReview({ bundle }: { bundle: ProposalBundle }) {
         {bundle.projects.map((project) => (
           <li key={project.name} className="flex flex-col gap-1.5 p-3">
             <p className="text-sm font-medium text-foreground">{project.name}</p>
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {project.sourceRef} · {plural(project.tasks.length, 'task')}
               {project.programs.length > 0 ? ` · ${plural(project.programs.length, 'research program')}` : ''}
             </p>
-            <details className="text-xs text-muted-foreground">
+            <details className="text-sm text-muted-foreground">
               <summary className="w-fit cursor-pointer text-primary underline-offset-4 hover:underline">
                 Show the tasks
               </summary>

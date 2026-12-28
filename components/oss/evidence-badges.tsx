@@ -11,7 +11,7 @@ import {
 import type { LicenseTone } from '@/lib/oss/view-model'
 import { cn } from '@/lib/utils'
 
-const badge = 'inline-flex w-fit shrink-0 items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px] leading-4'
+const badge = 'inline-flex w-fit shrink-0 items-center gap-1 rounded border px-1.5 py-0.5 text-sm leading-4'
 
 const tone = {
   good: 'border-success/40 bg-success/15 text-success',
@@ -42,7 +42,7 @@ export function TierGate({ declared, effective }: { declared: EvidenceTier; effe
   if (declared === effective) return <TierBadge tier={effective} />
   return (
     <span className="inline-flex items-center gap-1">
-      <span className="font-mono text-[11px] text-muted-foreground line-through decoration-destructive/70">
+      <span className="text-sm text-muted-foreground line-through decoration-destructive/70">
         <span className="sr-only">Declared </span>
         {declared}
       </span>

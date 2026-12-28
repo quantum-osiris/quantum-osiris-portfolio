@@ -65,7 +65,7 @@ export function ProjectSection({ doc }: { doc: MissionDoc }) {
             type="button"
             aria-expanded={showArchived}
             onClick={() => setShowArchived((shown) => !shown)}
-            className="w-fit font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="w-fit text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             {showArchived ? 'Hide' : 'Show'} archived ({archived.length})
           </button>
@@ -109,9 +109,9 @@ function ProjectCard({ overview }: { overview: ProjectOverview }) {
 
         <div className="mt-auto flex flex-col gap-2 pt-1">
           {total === 0 ? (
-            <p className="font-mono text-xs text-muted-foreground">No tasks yet</p>
+            <p className="text-sm text-muted-foreground">No tasks yet</p>
           ) : (
-            <dl className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
+            <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
               {GOVERNANCE_ORDER.map((state) => (
                 <div key={state} className="flex gap-1.5">
                   <dt>{GOVERNANCE_LABEL[state]}</dt>
@@ -121,7 +121,7 @@ function ProjectCard({ overview }: { overview: ProjectOverview }) {
             </dl>
           )}
           {nextMilestone ? (
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
               <Flag className="size-3 shrink-0" aria-hidden="true" />
               <span className="truncate">
                 {nextMilestone.title}
@@ -129,7 +129,7 @@ function ProjectCard({ overview }: { overview: ProjectOverview }) {
               </span>
             </p>
           ) : null}
-          {archived ? <p className="font-mono text-xs text-muted-foreground">Archived</p> : null}
+          {archived ? <p className="text-sm text-muted-foreground">Archived</p> : null}
         </div>
       </Link>
     </li>

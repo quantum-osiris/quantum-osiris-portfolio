@@ -71,8 +71,10 @@ test('OSIRIS v5.3.0 dataset entry preserves exact E4 (72 circuits, 73,728 shots)
   assert.equal(e3.isaCircuits, 81)
   assert.equal(e3.shots, 82_944)
 
-  assert.ok(zz)
-  assert.match(zz.resultSummary, /3\.170 kHz/)
+  // v5.3.1 (Zenodo 23986321) withdrew the 3.170 kHz coupling and the claim that E4 falsified H1.
+  assert.equal(zz.verdict, 'SCOPED_NULL')
+  assert.match(zz.resultSummary, /withdrawn in v5\.3\.1/)
+  assert.match(e4.resultSummary, /withdrawn in v5\.3\.1/)
 })
 
 test('every Zenodo DOI and SHA-256 digest in the portfolio catalog is well-formed and admissible', () => {

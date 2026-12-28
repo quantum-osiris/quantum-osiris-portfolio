@@ -20,7 +20,7 @@ import type { LiveStatus } from "@/lib/mission/live"
 
 const MODE_BADGE: Record<LoopbackMode, string> = {
   static: 'border-success/40 bg-success/10 text-success',
-  connecting: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+  connecting: 'border-partial/50 bg-partial/10 text-partial',
   live: 'border-primary/40 bg-primary/10 text-primary',
 }
 
@@ -47,11 +47,11 @@ export function LiveStatusPanel() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={cn('inline-flex rounded border px-2 py-0.5 font-mono text-[11px]', MODE_BADGE[state.mode])}>
+          <span className={cn('inline-flex rounded border px-2 py-0.5 text-sm', MODE_BADGE[state.mode])}>
             {state.statusPill}
           </span>
           {state.mode === 'static' ? (
-            <span className="font-mono text-[11px] text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
               STATIC EVALUATOR MODE (ARCHIVE VERIFIED)
             </span>
           ) : null}
@@ -62,7 +62,7 @@ export function LiveStatusPanel() {
             <button
               type="button"
               onClick={() => setShowBearerField(true)}
-              className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-muted-foreground hover:text-foreground"
+              className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5 text-sm text-muted-foreground hover:text-foreground"
             >
               <KeyRound className="size-3.5" aria-hidden="true" />
               Pairing token
@@ -82,7 +82,7 @@ export function LiveStatusPanel() {
                 placeholder="Optional bearer pairing token"
                 autoComplete="off"
                 spellCheck={false}
-                className={cn(inputClass, 'w-52 py-1.5 font-mono text-xs')}
+                className={cn(inputClass, 'w-52 py-1.5 text-sm')}
               />
             </div>
           ) : null}
@@ -91,7 +91,7 @@ export function LiveStatusPanel() {
             <button
               type="button"
               onClick={disconnect}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 font-mono text-xs text-foreground hover:border-primary/50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-foreground hover:border-primary/50"
             >
               <WifiOff className="size-3.5" aria-hidden="true" />
               Disconnect (Return to Static Mode)
@@ -101,7 +101,7 @@ export function LiveStatusPanel() {
               type="button"
               onClick={connect}
               disabled={state.mode === 'connecting'}
-              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 font-mono text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               <PlugZap className="size-3.5" aria-hidden="true" />
               {state.mode === 'connecting' ? 'Connecting…' : `Connect Local Node (${LOOPBACK_HOST})`}
@@ -113,7 +113,7 @@ export function LiveStatusPanel() {
       {state.diagnostic ? (
         <p
           role="status"
-          className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200"
+          className="rounded-lg border border-partial/50 bg-partial/10 px-4 py-3 text-sm leading-relaxed text-foreground"
         >
           {state.diagnostic}
         </p>
@@ -124,7 +124,7 @@ export function LiveStatusPanel() {
           const Icon = CARD_ICON[card.id]
           const isLiveCard = card.sourceBadge === 'LIVE'
           return (
-            <section key={card.id} className="rounded-xl border border-border bg-card p-4">
+            <section key={card.id} className="rounded-lg border border-border bg-card p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Icon className="size-4 text-primary" aria-hidden="true" />
@@ -132,7 +132,7 @@ export function LiveStatusPanel() {
                 </div>
                 <span
                   className={cn(
-                    'rounded border px-1.5 py-0.5 font-mono text-[10px]',
+                    'rounded border px-1.5 py-0.5 text-sm',
                     isLiveCard
                       ? 'border-primary/40 bg-primary/10 text-primary'
                       : 'border-success/40 bg-success/10 text-success',
@@ -141,25 +141,25 @@ export function LiveStatusPanel() {
                   {card.sourceBadge}
                 </span>
               </div>
-              <p className="font-mono text-sm tabular-nums text-foreground">{card.value}</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{card.detail}</p>
+              <p className="text-sm tabular-nums text-foreground">{card.value}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{card.detail}</p>
             </section>
           )
         })}
       </div>
 
       {state.mode === 'live' ? (
-        <section className="rounded-xl border border-primary/40 bg-card p-4">
+        <section className="rounded-lg border border-primary/40 bg-card p-4">
           <div className="mb-2 flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-foreground">
               Local Node Manifest ({LOOPBACK_HOST}/v1/manifest)
             </h3>
-            <span className="rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] text-primary">
+            <span className="rounded border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-sm text-primary">
               LIVE
             </span>
           </div>
           {liveFields.length > 0 ? (
-            <dl className="grid grid-cols-2 gap-2 font-mono text-[11px] sm:grid-cols-3">
+            <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
               {liveFields.map((field) => (
                 <div key={field.label}>
                   <dt className="text-muted-foreground">{field.label}</dt>
@@ -168,7 +168,7 @@ export function LiveStatusPanel() {
               ))}
             </dl>
           ) : (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Manifest reachable at {LOOPBACK_BASE_URL}; no summary fields were published beyond health confirmation.
             </p>
           )}
@@ -204,13 +204,13 @@ export function SwrLiveStatusPanel() {
 
   return (
     <section aria-labelledby="host-facts-heading" className="flex flex-col gap-3">
-      <h4 id="host-facts-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <h4 id="host-facts-heading" className="text-sm text-muted-foreground">
         Served from this node
       </h4>
       <div className="grid gap-4 md:grid-cols-2">
         {repos.available && repos.detail && (
           <Section title="Local repositories">
-            <ul className="flex flex-col gap-1 font-mono text-xs">
+            <ul className="flex flex-col gap-1 text-sm">
               {repos.detail.map((r) => (
                 <li key={r.name} className="flex justify-between gap-2">
                   <span className="truncate text-foreground">{r.name}</span>
@@ -225,7 +225,7 @@ export function SwrLiveStatusPanel() {
         )}
         {osiris.available && osiris.detail && (
           <Section title="OSIRIS daemon">
-            <p className="font-mono text-xs text-foreground">
+            <p className="text-sm text-foreground">
               api {osiris.detail.apiVersion ?? "?"} · chain {String(osiris.detail.receipts.chainValid)} ·{" "}
               {osiris.detail.receipts.count ?? 0} receipts
             </p>
@@ -233,14 +233,14 @@ export function SwrLiveStatusPanel() {
         )}
         {dnalang.available && dnalang.detail && (
           <Section title="DNA-Lang compiler">
-            <p className="font-mono text-xs text-foreground">
+            <p className="text-sm text-foreground">
               dnalang {dnalang.detail.version ?? "?"} · {dnalang.detail.examples.length} examples
             </p>
           </Section>
         )}
         {runs.available && runs.detail && (
           <Section title="Recorded runs">
-            <p className="font-mono text-xs text-foreground">{runs.detail.count} run directories</p>
+            <p className="text-sm text-foreground">{runs.detail.count} run directories</p>
           </Section>
         )}
       </div>

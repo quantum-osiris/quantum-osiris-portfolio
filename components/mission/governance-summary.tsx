@@ -5,7 +5,7 @@ import { GOVERNANCE_ORDER, GovernanceBadge } from './badges'
 export function GovernanceSummary({ counts }: { counts: GovernanceCounts }) {
   return (
     <section aria-labelledby="governance-heading" className="flex flex-col gap-4">
-      <h2 id="governance-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <h2 id="governance-heading" className="text-sm text-muted-foreground">
         Tasks by governance state
       </h2>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -14,8 +14,8 @@ export function GovernanceSummary({ counts }: { counts: GovernanceCounts }) {
             <dt>
               <GovernanceBadge state={state} />
             </dt>
-            <dd className="font-mono text-3xl font-medium tabular-nums text-foreground">{counts[state]}</dd>
-            <dd className="text-xs leading-relaxed text-muted-foreground">{GOVERNANCE_MEANING[state]}</dd>
+            <dd className="text-3xl font-medium tabular-nums text-foreground">{counts[state]}</dd>
+            <dd className="text-sm leading-relaxed text-muted-foreground">{GOVERNANCE_MEANING[state]}</dd>
           </div>
         ))}
       </dl>
@@ -31,7 +31,7 @@ export function GovernanceLegend() {
           <dt>
             <GovernanceBadge state={state} />
           </dt>
-          <dd className="text-xs leading-relaxed text-muted-foreground">{GOVERNANCE_MEANING[state]}</dd>
+          <dd className="text-sm leading-relaxed text-muted-foreground">{GOVERNANCE_MEANING[state]}</dd>
         </div>
       ))}
     </dl>

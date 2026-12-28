@@ -10,7 +10,7 @@ import type { NodeAlphaInventory, NodeBetaInventory, ServiceProbe, ServiceState 
 import { LOOPBACK_SERVICES } from '@/lib/pairing/contract'
 import { cn } from '@/lib/utils'
 
-const badge = 'inline-flex w-fit shrink-0 items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs leading-5'
+const badge = 'inline-flex w-fit shrink-0 items-center gap-1.5 rounded border px-2 py-0.5 text-sm leading-5'
 
 const STATUS_COPY: Record<PairingStatus, { label: string; tone: string }> = {
   unpaired: { label: 'Cloud Showcase Mode (Read-Only)', tone: 'border-border bg-secondary text-muted-foreground' },
@@ -111,7 +111,7 @@ function NodeCard({
       <header className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <h4 className="text-sm font-semibold text-foreground">{title}</h4>
-          <p className="font-mono text-xs text-muted-foreground">{subtitle}</p>
+          <p className="text-sm text-muted-foreground">{subtitle}</p>
         </div>
         <span
           className={cn(
@@ -125,7 +125,7 @@ function NodeCard({
       <dl className="grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-2 text-sm">
         {rows.map((row) => (
           <div key={row.label} className="contents">
-            <dt className="font-mono text-xs leading-5 text-muted-foreground">{row.label}</dt>
+            <dt className="text-sm leading-5 text-muted-foreground">{row.label}</dt>
             <dd className={cn('leading-5', row.value === null ? 'text-muted-foreground/70' : 'text-foreground')}>
               {row.value ?? emptyLabel}
             </dd>
@@ -146,7 +146,7 @@ const SERVICE_STATE: Record<ServiceState | 'idle', { label: string; dot: string 
 function ServiceList({ probes }: { probes: ServiceProbe[] | undefined }) {
   return (
     <section aria-labelledby="loopback-services-heading" className="flex flex-col gap-3">
-      <h4 id="loopback-services-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <h4 id="loopback-services-heading" className="text-sm text-muted-foreground">
         Loopback services
       </h4>
       <ul className="flex flex-col divide-y divide-border rounded-lg border border-border bg-card">
@@ -157,11 +157,11 @@ function ServiceList({ probes }: { probes: ServiceProbe[] | undefined }) {
             <li key={service.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
               <div className="flex min-w-0 flex-col">
                 <span className="text-sm text-foreground">{service.label}</span>
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {service.origin.replace('http://', '')} · Node {service.node === 'beta' ? 'Beta' : 'Alpha'}
                 </span>
               </div>
-              <span className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+              <span className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className={cn('size-2 rounded-full', state.dot)} aria-hidden="true" />
                 {state.label}
                 {probe?.latencyMs != null ? ` · ${probe.latencyMs} ms` : ''}
@@ -179,7 +179,7 @@ function StatusNote({ pairing }: { pairing: NodePairing }) {
   if (status === 'paired' && snapshot) {
     const issued = snapshot.inventory.issuedAt ?? snapshot.pairedAt
     return (
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         {`Receipt issued ${new Date(issued).toLocaleString()} · handshake ${snapshot.roundTripMs} ms`}
         {snapshot.nodeApiVersion ? ` · API ${snapshot.nodeApiVersion}` : ''}
         {snapshot.inventory.receiptSha256 ? ` · sha256 ${snapshot.inventory.receiptSha256.slice(0, 12)}…` : ''}
@@ -189,20 +189,20 @@ function StatusNote({ pairing }: { pairing: NodePairing }) {
   }
   if (status === 'failed') {
     return (
-      <p role="status" className="text-xs leading-relaxed text-muted-foreground">
+      <p role="status" className="text-sm leading-relaxed text-muted-foreground">
         {`${problem ?? 'Pairing did not complete.'} Pairing needs the OSIRIS node running on this machine and a browser that allows a public page to reach 127.0.0.1. Everything below stays read-only.`}
       </p>
     )
   }
   if (status === 'pairing') {
     return (
-      <p role="status" className="text-xs leading-relaxed text-muted-foreground">
+      <p role="status" className="text-sm leading-relaxed text-muted-foreground">
         Sending a one-time challenge to 127.0.0.1:8765. Your browser may ask permission to reach devices on your local network.
       </p>
     )
   }
   return (
-    <p className="text-xs leading-relaxed text-muted-foreground">
+    <p className="text-sm leading-relaxed text-muted-foreground">
       You are viewing the published baseline. Pairing runs only in your browser: it challenges a local OSIRIS node on
       127.0.0.1 and never routes through this site&apos;s server.
     </p>

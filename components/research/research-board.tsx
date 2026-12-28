@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 import { EvidenceBadgeList } from './evidence-badge'
 
 const selectClass =
-  'rounded-md border border-input bg-background px-2.5 py-1.5 font-mono text-xs text-foreground outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30'
+  'rounded-md border border-input bg-background px-2.5 py-1.5 text-sm text-foreground outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30'
 
 export function ResearchBoard() {
   const [filters, setFilters] = useState<ResearchFilters>(DEFAULT_RESEARCH_FILTERS)
@@ -26,18 +26,12 @@ export function ResearchBoard() {
 
   return (
     <section aria-labelledby="research-board-heading" className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <p className="font-mono text-xs uppercase tracking-widest text-primary">Static Deterministic Ledger · Repo-Committed</p>
-        <h2 id="research-board-heading" className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-          Research Programs, Campaigns &amp; Preregistered Roadmap
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
+        <h2 id="research-board-heading" className="section-title">
+          Programs
         </h2>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground text-pretty">
-          Completed campaigns, formal nulls and corrections, and planned 2027 experiments, hydrated deterministically
-          from the repository&apos;s typed data layer — no local daemon or browser storage required. Simulator outputs
-          are never badged as hardware-validated, and null results remain first-class records.
-        </p>
-        <p className="font-mono text-[11px] text-muted-foreground">
-          {counts.completed} completed · {counts.active} active · {counts.planned} planned / preregistered
+        <p className="text-muted-foreground">
+          {counts.completed} completed, {counts.active} active, {counts.planned} planned
         </p>
       </div>
 
@@ -47,7 +41,7 @@ export function ResearchBoard() {
         onSubmit={(event) => event.preventDefault()}
       >
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Status</span>
+          <span className="text-sm text-muted-foreground">Status</span>
           <select
             className={selectClass}
             value={filters.status}
@@ -64,7 +58,7 @@ export function ResearchBoard() {
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Hardware substrate</span>
+          <span className="text-sm text-muted-foreground">Hardware substrate</span>
           <select
             className={selectClass}
             value={filters.substrate}
@@ -81,7 +75,7 @@ export function ResearchBoard() {
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Program track</span>
+          <span className="text-sm text-muted-foreground">Program track</span>
           <select
             className={selectClass}
             value={filters.track}
@@ -97,7 +91,7 @@ export function ResearchBoard() {
             ))}
           </select>
         </label>
-        <p role="status" className="ml-auto font-mono text-[11px] text-muted-foreground">
+        <p role="status" className="ml-auto text-sm text-muted-foreground">
           {visible.length} of {RESEARCH_PROGRAMS.length} programs
         </p>
       </form>
@@ -133,12 +127,12 @@ function ProgramCard({ program }: { program: ResearchProgram }) {
             <FlaskConical className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             {program.title}
           </h3>
-          <span className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] text-foreground">
+          <span className="rounded border border-border bg-secondary px-1.5 py-0.5 text-sm text-foreground">
             {program.statusLabel}
           </span>
         </div>
         <EvidenceBadgeList badges={program.badges} />
-        <p className="font-mono text-[11px] text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {program.tracks.join(' · ')} — {program.substrates.join(' · ')}
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{program.summary}</p>
@@ -146,14 +140,14 @@ function ProgramCard({ program }: { program: ResearchProgram }) {
 
       {program.hypotheses.length > 0 ? (
         <section className="flex flex-col gap-2">
-          <h4 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Hypotheses</h4>
+          <h4 className="text-sm text-muted-foreground">Hypotheses</h4>
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
             {program.hypotheses.map((hypothesis) => (
               <li key={hypothesis.id} className="flex flex-col gap-2 p-3">
                 <p className="text-sm leading-relaxed text-foreground text-pretty">{hypothesis.statement}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <EvidenceBadgeList badges={hypothesis.badges} />
-                  <span className="font-mono text-[11px] text-muted-foreground">{hypothesis.verdict}</span>
+                  <span className="text-sm text-muted-foreground">{hypothesis.verdict}</span>
                 </div>
               </li>
             ))}
@@ -163,7 +157,7 @@ function ProgramCard({ program }: { program: ResearchProgram }) {
 
       {program.experiments.length > 0 ? (
         <section className="flex flex-col gap-2">
-          <h4 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Experiments</h4>
+          <h4 className="text-sm text-muted-foreground">Experiments</h4>
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
             {program.experiments.map((experiment) => (
               <li key={experiment.id} className="flex flex-col gap-2 p-3">
@@ -171,7 +165,7 @@ function ProgramCard({ program }: { program: ResearchProgram }) {
                   <p className="text-sm font-medium text-foreground text-pretty">{experiment.title}</p>
                   <span
                     className={cn(
-                      'rounded border px-1.5 py-0.5 font-mono text-[10px]',
+                      'rounded border px-1.5 py-0.5 text-sm',
                       experiment.status === 'planned'
                         ? 'border-dashed border-muted-foreground/50 text-muted-foreground'
                         : 'border-border bg-secondary text-foreground',
@@ -181,9 +175,9 @@ function ProgramCard({ program }: { program: ResearchProgram }) {
                   </span>
                 </div>
                 <EvidenceBadgeList badges={experiment.badges} />
-                <p className="text-xs leading-relaxed text-muted-foreground text-pretty">{experiment.summary}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{experiment.summary}</p>
                 {experiment.metrics.length > 0 ? (
-                  <p className="font-mono text-[11px] tabular-nums text-foreground">{experiment.metrics.join(' · ')}</p>
+                  <p className="text-sm tabular-nums text-foreground">{experiment.metrics.join(' · ')}</p>
                 ) : null}
                 {experiment.links.length > 0 ? (
                   <ul className="flex flex-wrap gap-x-4 gap-y-1">
@@ -193,7 +187,7 @@ function ProgramCard({ program }: { program: ResearchProgram }) {
                           href={link.href}
                           target={link.href.startsWith('http') ? '_blank' : undefined}
                           rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          className="inline-flex items-center gap-1 font-mono text-[11px] text-primary underline-offset-4 hover:underline"
+                          className="inline-flex items-center gap-1 text-sm text-primary underline-offset-4 hover:underline"
                         >
                           {link.label}
                           <ExternalLink className="size-3" aria-hidden="true" />
@@ -216,7 +210,7 @@ function ProgramCard({ program }: { program: ResearchProgram }) {
               href={link.href}
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="inline-flex items-center gap-1 font-mono text-[11px] text-primary underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1 text-sm text-primary underline-offset-4 hover:underline"
             >
               {link.label}
               <ExternalLink className="size-3" aria-hidden="true" />

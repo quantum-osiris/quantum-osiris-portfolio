@@ -13,7 +13,7 @@ import {
 } from '@/lib/mission/labels'
 import { cn } from '@/lib/utils'
 
-const badge = 'inline-flex w-fit shrink-0 items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-xs leading-4'
+const badge = 'inline-flex w-fit shrink-0 items-center gap-1 rounded border px-1.5 py-0.5 text-sm leading-4'
 
 const tone = {
   dashed: 'border-dashed border-muted-foreground/60 text-muted-foreground',

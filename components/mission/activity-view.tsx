@@ -40,8 +40,8 @@ export function ActivityView() {
         <ChainStatus report={report} />
         {head ? (
           <>
-            <p className="break-all font-mono text-xs text-foreground">{head}</p>
-            <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
+            <p className="break-all font-mono text-sm text-foreground">{head}</p>
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
               This is the head hash. The check shows the log matches it. It cannot show that entries were not cut off
               the end, so keep a copy of the head hash somewhere else if that matters.
             </p>
@@ -58,7 +58,7 @@ export function ActivityView() {
         ) : (
           <div className="overflow-x-auto rounded-lg border border-border bg-card">
             <table className="w-full min-w-[46rem] text-left text-sm">
-              <thead className="border-b border-border font-mono text-xs text-muted-foreground">
+              <thead className="border-b border-border text-sm text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-normal">
                     No.
@@ -80,18 +80,18 @@ export function ActivityView() {
               <tbody className="divide-y divide-border">
                 {entries.map((entry) => (
                   <tr key={entry.seq} className="align-top">
-                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-muted-foreground">{entry.seq}</td>
-                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-muted-foreground">
+                    <td className="px-4 py-3 text-sm tabular-nums text-muted-foreground">{entry.seq}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-sm text-muted-foreground">
                       <time dateTime={entry.at}>{formatInstant(entry.at)}</time>
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-medium text-foreground">{actionLabel(entry.action)}</p>
-                      <p className="text-xs leading-relaxed text-muted-foreground">{entry.subject_title}</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{entry.subject_title}</p>
                     </td>
-                    <td className="max-w-xs whitespace-pre-line px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+                    <td className="max-w-xs whitespace-pre-line px-4 py-3 text-sm leading-relaxed text-muted-foreground">
                       {entry.detail}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-muted-foreground" title={entry.chain_hash}>
+                    <td className="px-4 py-3 text-sm text-muted-foreground" title={entry.chain_hash}>
                       {shortHash(entry.chain_hash)}
                     </td>
                   </tr>

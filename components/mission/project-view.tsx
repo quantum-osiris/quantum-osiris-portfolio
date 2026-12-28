@@ -21,7 +21,7 @@ import { EmptyNote, ErrorNote, LoadingNote } from './ui'
 import { useIdeBaseUrl } from './workspace-launcher'
 
 const backLink =
-  'inline-flex w-fit items-center gap-1.5 font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline'
+  'inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline'
 
 export function ProjectView({ projectId }: { projectId: string }) {
   const { doc, error } = useMission()
@@ -36,7 +36,7 @@ export function ProjectView({ projectId }: { projectId: string }) {
   if (!project) {
     return (
       <div className="flex flex-col gap-6">
-        <Link href="/" className={backLink}>
+        <Link href="/workbench" className={backLink}>
           <ArrowLeft className="size-3" aria-hidden="true" />
           Overview
         </Link>
@@ -54,7 +54,7 @@ export function ProjectView({ projectId }: { projectId: string }) {
   return (
     <div className="flex flex-col gap-12">
       <header className="flex flex-col gap-5">
-        <Link href="/" className={backLink}>
+        <Link href="/workbench" className={backLink}>
           <ArrowLeft className="size-3" aria-hidden="true" />
           Overview
         </Link>
@@ -66,7 +66,7 @@ export function ProjectView({ projectId }: { projectId: string }) {
               <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{project.summary}</p>
             ) : null}
             {project.sourceRef ? (
-              <p className="font-mono text-xs text-muted-foreground">Proposed from: {project.sourceRef}</p>
+              <p className="text-sm text-muted-foreground">Proposed from: {project.sourceRef}</p>
             ) : null}
           </div>
 
@@ -130,7 +130,7 @@ export function ProjectView({ projectId }: { projectId: string }) {
         ) : null}
 
         {total > 0 ? (
-          <dl className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-muted-foreground">
+          <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
             {GOVERNANCE_ORDER.map((state) => (
               <div key={state} className="flex gap-1.5">
                 <dt>{GOVERNANCE_LABEL[state]}</dt>
