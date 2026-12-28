@@ -50,7 +50,7 @@ export function HypothesisDialog({ hypothesisId, programId, onClose }: Hypothesi
     <Modal title="Hypothesis" description={program.title} onClose={onClose}>
       <div className="flex flex-col gap-6">
         {hypothesis.sourceRef ? (
-          <p className="text-xs leading-relaxed text-muted-foreground">Proposed from: {hypothesis.sourceRef}.</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">Proposed from: {hypothesis.sourceRef}.</p>
         ) : null}
         {hypothesis.preRegisteredAt === null ? (
           <WordingForm programId={program.id} hypothesis={hypothesis} readOnly={readOnly} />
@@ -147,7 +147,7 @@ function WordingForm({ programId, hypothesis, readOnly = false }: { programId: s
               Save changes
             </Button>
           </div>
-          <p className="text-xs leading-relaxed text-muted-foreground">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             {confirming
               ? 'This freezes the statement and decision rule for good. It cannot be undone.'
               : !unchanged
@@ -175,12 +175,12 @@ function FrozenWording({ hypothesis }: { hypothesis: Hypothesis }) {
         <p className="whitespace-pre-line text-sm leading-relaxed text-foreground">{hypothesis.decisionRule}</p>
       </div>
       <div className="flex flex-col gap-1 rounded-md border border-border bg-background p-3">
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <Lock className="size-3" aria-hidden="true" />
           Pre-registered {hypothesis.preRegisteredAt ? formatInstant(hypothesis.preRegisteredAt) : ''}. The wording is
           frozen.
         </p>
-        <p className="break-all font-mono text-xs text-foreground">{digest ?? 'Computing the digest…'}</p>
+        <p className="break-all font-mono text-sm text-foreground">{digest ?? 'Computing the digest…'}</p>
       </div>
     </section>
   )
@@ -204,7 +204,7 @@ function VerdictPanel({ doc, hypothesis, readOnly }: { doc: MissionDoc; hypothes
       <SubHeading>Verdict</SubHeading>
       <div className="flex flex-wrap items-center gap-2">
         <VerdictBadge verdict={hypothesis.verdict} basis={hypothesis.verdict === 'open' ? undefined : basis} />
-        <span className="text-xs text-muted-foreground">
+        <span className="text-sm text-muted-foreground">
           {VERDICT_MEANING[hypothesis.verdict]}
           {hypothesis.verdictAt ? `, recorded ${formatInstant(hypothesis.verdictAt)}` : ''}
         </span>
@@ -239,7 +239,7 @@ function VerdictPanel({ doc, hypothesis, readOnly }: { doc: MissionDoc; hypothes
               />
             </Field>
           )}
-          {!guard.ok && !same ? <p className="text-xs leading-relaxed text-muted-foreground">{guard.reason}</p> : null}
+          {!guard.ok && !same ? <p className="text-sm leading-relaxed text-muted-foreground">{guard.reason}</p> : null}
           <Button type="submit" size="sm" className="self-start" disabled={!guard.ok || pending}>
             Record verdict
           </Button>
@@ -256,7 +256,7 @@ function LinkedRuns({ doc, hypothesis }: { doc: MissionDoc; hypothesis: Hypothes
     <section className="flex flex-col gap-3 border-t border-border pt-5">
       <SubHeading>Experiments for this hypothesis</SubHeading>
       {runs.length === 0 ? (
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           None recorded. Record one from the research program and choose this hypothesis.
         </p>
       ) : (

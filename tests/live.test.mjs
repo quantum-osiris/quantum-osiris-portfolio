@@ -185,7 +185,7 @@ test("Static Evaluator Mode initializes with zero auto-probes and manifest-backe
   const cards = buildMissionTelemetryCards(initial)
   assert.equal(cards.length, 4)
   assert.ok(cards.every((c) => c.sourceBadge === "MANIFEST"))
-  assert.equal(cards[0].value, "VERIFIED · 11 active repos")
+  assert.equal(cards[0].value, "VERIFIED · 10 active repos")
   assert.equal(cards[1].value, "STATIC SNAPSHOT · L0–L8 Governed")
   assert.match(cards[1].detail, /127\.0\.0\.1:8788 inactive/)
   assert.equal(cards[2].value, "VERIFIED · dnalang-core v0.4.0")

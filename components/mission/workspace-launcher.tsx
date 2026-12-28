@@ -31,7 +31,7 @@ export function WorkspaceLauncher() {
       <SectionHeading
         id="workspaces-heading"
         action={
-          <p className="flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
             <span>IDE at {base.replace(/^https?:\/\//, '')}</span>
             <button
               type="button"
@@ -60,7 +60,7 @@ export function WorkspaceLauncher() {
               >
                 <Icon className="size-4 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
                 <span className="text-sm font-medium text-foreground">{destination.label}</span>
-                <span className="font-mono text-xs text-muted-foreground">{destination.hint}</span>
+                <span className="text-sm text-muted-foreground">{destination.hint}</span>
               </a>
             </li>
           )

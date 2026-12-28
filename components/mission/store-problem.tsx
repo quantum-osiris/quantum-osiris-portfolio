@@ -70,7 +70,7 @@ export function StoreProblem({ error }: { error: Error }) {
         </div>
       )}
       {confirming ? (
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           The stored text is kept in this browser under a separate name, so it can still be recovered by hand.
         </p>
       ) : null}

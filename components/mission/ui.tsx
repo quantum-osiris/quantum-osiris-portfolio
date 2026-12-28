@@ -77,7 +77,7 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
     <label className="flex flex-col gap-1.5">
       <span className="text-sm font-medium text-foreground">{label}</span>
       {children}
-      {hint ? <span className="text-xs leading-relaxed text-muted-foreground">{hint}</span> : null}
+      {hint ? <span className="text-sm leading-relaxed text-muted-foreground">{hint}</span> : null}
     </label>
   )
 }
@@ -108,7 +108,7 @@ export function FormActions({ submitLabel, pending, disabled = false }: { submit
 export function SectionHeading({ id, children, action }: { id: string; children: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <h2 id={id} className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <h2 id={id} className="text-xl font-bold">
         {children}
       </h2>
       {action}
@@ -116,11 +116,21 @@ export function SectionHeading({ id, children, action }: { id: string; children:
   )
 }
 
-export function PageTitle({ title, lead, action }: { title: string; lead: ReactNode; action?: ReactNode }) {
+export function PageTitle({
+  title,
+  lead,
+  action,
+  as: Heading = 'h1',
+}: {
+  title: string
+  lead: ReactNode
+  action?: ReactNode
+  as?: 'h1' | 'h2'
+}) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex max-w-2xl flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground text-balance">{title}</h1>
+        <Heading className="text-2xl font-semibold tracking-tight text-foreground text-balance">{title}</Heading>
         <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{lead}</p>
       </div>
       {action}

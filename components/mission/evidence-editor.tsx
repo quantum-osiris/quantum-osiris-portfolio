@@ -58,7 +58,7 @@ export function EvidenceEditor({ items, onAdd, onRemove, readOnly = false }: Evi
   return (
     <div className="flex flex-col gap-3">
       {items.length === 0 ? (
-        <p className="text-xs leading-relaxed text-muted-foreground">Nothing attached yet.</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">Nothing attached yet.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {items.map((item) => {
@@ -69,7 +69,7 @@ export function EvidenceEditor({ items, onAdd, onRemove, readOnly = false }: Evi
                 className="flex items-start justify-between gap-3 rounded-md border border-border bg-background px-3 py-2"
               >
                 <div className="flex min-w-0 flex-col gap-0.5">
-                  <span className="font-mono text-xs text-muted-foreground">{EVIDENCE_KIND_LABEL[item.kind]}</span>
+                  <span className="text-sm text-muted-foreground">{EVIDENCE_KIND_LABEL[item.kind]}</span>
                   {item.kind === 'url' && verdict.admissible ? (
                     <a
                       href={item.ref}
@@ -83,7 +83,7 @@ export function EvidenceEditor({ items, onAdd, onRemove, readOnly = false }: Evi
                     <span className="break-all font-mono text-sm text-foreground">{item.ref}</span>
                   )}
                   {verdict.admissible ? null : (
-                    <span className="text-xs leading-relaxed text-destructive">Does not count. {verdict.reason}</span>
+                    <span className="text-sm leading-relaxed text-destructive">Does not count. {verdict.reason}</span>
                   )}
                 </div>
                 {onRemove && !readOnly ? (

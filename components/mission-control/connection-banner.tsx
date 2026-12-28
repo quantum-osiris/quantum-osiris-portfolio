@@ -37,20 +37,20 @@ export function ConnectionBanner() {
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={cn(
-              'inline-flex rounded border px-2 py-0.5 font-mono text-[11px]',
+              'inline-flex rounded border px-2 py-0.5 text-sm',
               state.mode === 'live'
                 ? 'border-primary/40 bg-primary/10 text-primary'
                 : state.mode === 'connecting'
-                  ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                  ? 'border-partial/50 bg-partial/10 text-partial'
                   : 'border-success/40 bg-success/10 text-success',
             )}
           >
             {state.statusPill}
           </span>
           {state.mode !== 'live' ? (
-            <span className="font-mono text-[11px] text-muted-foreground">{SNAPSHOT_MODE_NOTICE}</span>
+            <span className="text-sm text-muted-foreground">{SNAPSHOT_MODE_NOTICE}</span>
           ) : (
-            <span className="font-mono text-[11px] text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
               Live local node manifest received from {LOOPBACK_HOST}; static ledger remains the published record.
             </span>
           )}
@@ -59,7 +59,7 @@ export function ConnectionBanner() {
           <button
             type="button"
             onClick={disconnect}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 font-mono text-xs text-foreground hover:border-primary/50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-foreground hover:border-primary/50"
           >
             <WifiOff className="size-3.5" aria-hidden="true" />
             Disconnect (Return to Snapshot Mode)
@@ -69,7 +69,7 @@ export function ConnectionBanner() {
             type="button"
             onClick={connect}
             disabled={state.mode === 'connecting'}
-            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 font-mono text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             <PlugZap className="size-3.5" aria-hidden="true" />
             {state.mode === 'connecting' ? 'Connecting…' : `Connect Local HORUS Daemon (${LOOPBACK_HOST})`}
@@ -79,7 +79,7 @@ export function ConnectionBanner() {
       {state.diagnostic ? (
         <p
           role="status"
-          className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200"
+          className="rounded-lg border border-partial/50 bg-partial/10 px-4 py-3 text-sm leading-relaxed text-foreground"
         >
           {state.diagnostic}
         </p>

@@ -59,7 +59,7 @@ export function MilestonePanel({ doc, project }: { doc: MissionDoc; project: Pro
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-col gap-1">
                     <h3 className="text-sm font-medium text-foreground text-pretty">{milestone.title}</h3>
-                    <p className="font-mono text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {progressLine(progress)}
                       {milestone.dueOn ? ` · due ${formatDay(milestone.dueOn)}` : ''}
                     </p>

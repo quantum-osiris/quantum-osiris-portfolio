@@ -15,7 +15,7 @@ import type { MissionControlFilters, PriorityId, WorkPackage } from '@/lib/missi
 import { cn } from '@/lib/utils'
 
 const selectClass =
-  'rounded-md border border-input bg-background px-2.5 py-1.5 font-mono text-xs text-foreground outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30'
+  'rounded-md border border-input bg-background px-2.5 py-1.5 text-sm text-foreground outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/30'
 
 const PRIORITY_TONE: Record<PriorityId, string> = {
   P0: 'border-destructive/40 bg-destructive/10 text-destructive',
@@ -31,16 +31,16 @@ export function MissionControlBoard() {
   return (
     <div className="flex flex-col gap-10">
       <section aria-labelledby="epics-heading" className="flex flex-col gap-4">
-        <h2 id="epics-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Program Epics
+        <h2 id="epics-heading" className="section-title">
+          Programs of work
         </h2>
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {EPICS.map((epic) => (
             <li key={epic.id} className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
-              <p className="font-mono text-xs font-semibold text-primary">{epic.id}</p>
+              <p className="text-sm font-semibold text-primary">{epic.id}</p>
               <h3 className="text-sm font-semibold text-foreground text-pretty">{epic.title}</h3>
-              <p className="text-xs leading-relaxed text-muted-foreground text-pretty">{epic.summary}</p>
-              <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 border-t border-border pt-2 font-mono text-[10px] text-muted-foreground">
+              <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{epic.summary}</p>
+              <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 border-t border-border pt-2 text-sm text-muted-foreground">
                 {epic.repos.map((repo) => (
                   <span key={repo}>{repo}</span>
                 ))}
@@ -52,10 +52,10 @@ export function MissionControlBoard() {
 
       <section aria-labelledby="sprint-board-heading" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="sprint-board-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Sprint Kanban &amp; Work Packages
+          <h2 id="sprint-board-heading" className="section-title">
+            Work packages
           </h2>
-          <p role="status" className="font-mono text-[11px] text-muted-foreground">
+          <p role="status" className="text-sm text-muted-foreground">
             {visible.length} of {WORK_PACKAGES.length} work packages
           </p>
         </div>
@@ -66,7 +66,7 @@ export function MissionControlBoard() {
           onSubmit={(event) => event.preventDefault()}
         >
           <label className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Lane</span>
+            <span className="text-sm text-muted-foreground">Lane</span>
             <select
               className={selectClass}
               value={filters.lane}
@@ -83,7 +83,7 @@ export function MissionControlBoard() {
             </select>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Priority</span>
+            <span className="text-sm text-muted-foreground">Priority</span>
             <select
               className={selectClass}
               value={filters.priority}
@@ -100,7 +100,7 @@ export function MissionControlBoard() {
             </select>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Epic</span>
+            <span className="text-sm text-muted-foreground">Epic</span>
             <select
               className={selectClass}
               value={filters.epic}
@@ -125,8 +125,8 @@ export function MissionControlBoard() {
             >
               <header className="flex flex-col gap-0.5">
                 <h3 className="text-sm font-semibold text-foreground">{lane.label}</h3>
-                <p className="font-mono text-[10px] text-muted-foreground">{lane.hint}</p>
-                <p className="font-mono text-[10px] tabular-nums text-muted-foreground">{byLane[lane.id].length} items</p>
+                <p className="text-sm text-muted-foreground">{lane.hint}</p>
+                <p className="text-sm tabular-nums text-muted-foreground">{byLane[lane.id].length} items</p>
               </header>
               <ul className="flex flex-col gap-2">
                 {byLane[lane.id].map((wp) => (
@@ -135,7 +135,7 @@ export function MissionControlBoard() {
                   </li>
                 ))}
                 {byLane[lane.id].length === 0 ? (
-                  <li className="rounded border border-dashed border-border px-3 py-4 text-center font-mono text-[10px] text-muted-foreground">
+                  <li className="rounded border border-dashed border-border px-3 py-4 text-center text-sm text-muted-foreground">
                     No work packages match
                   </li>
                 ) : null}
@@ -146,16 +146,16 @@ export function MissionControlBoard() {
       </section>
 
       <section aria-labelledby="priority-matrix-heading" className="flex flex-col gap-4">
-        <h2 id="priority-matrix-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Priority Matrix &amp; Tool-Boundary Governance
+        <h2 id="priority-matrix-heading" className="section-title">
+          Priorities and checks
         </h2>
         <div className="overflow-x-auto rounded-lg border border-border">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full border-collapse text-left text-sm">
             <caption className="sr-only">
               Work packages with priority, repository, verification gate, assigned runner, and evidence artifact
             </caption>
             <thead>
-              <tr className="border-b border-border bg-card font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              <tr className="border-b border-border bg-card text-sm text-muted-foreground">
                 <th scope="col" className="px-3 py-2 font-medium">Priority</th>
                 <th scope="col" className="px-3 py-2 font-medium">Work Package</th>
                 <th scope="col" className="px-3 py-2 font-medium">Repository</th>
@@ -168,20 +168,20 @@ export function MissionControlBoard() {
               {visible.map((wp) => (
                 <tr key={wp.id} className="bg-background/40 align-top">
                   <td className="px-3 py-2">
-                    <span className={cn('inline-flex rounded border px-1.5 py-0.5 font-mono text-[10px]', PRIORITY_TONE[wp.priority])}>
+                    <span className={cn('inline-flex rounded border px-1.5 py-0.5 text-sm', PRIORITY_TONE[wp.priority])}>
                       {wp.priority}
                     </span>
                   </td>
                   <td className="px-3 py-2">
                     <span className="block font-medium text-foreground text-pretty">{wp.title}</span>
-                    <span className="font-mono text-[10px] text-muted-foreground">
+                    <span className="text-sm text-muted-foreground">
                       {wp.id} · {wp.epicId}
                     </span>
                   </td>
-                  <td className="px-3 py-2 font-mono text-[11px] text-muted-foreground">{wp.repo}</td>
-                  <td className="px-3 py-2 font-mono text-[11px] text-foreground">{wp.gate}</td>
+                  <td className="px-3 py-2 text-sm text-muted-foreground">{wp.repo}</td>
+                  <td className="px-3 py-2 text-sm text-foreground">{wp.gate}</td>
                   <td className="px-3 py-2 text-muted-foreground">{wp.runner}</td>
-                  <td className="px-3 py-2 font-mono text-[11px] text-muted-foreground">{wp.evidence}</td>
+                  <td className="px-3 py-2 text-sm text-muted-foreground">{wp.evidence}</td>
                 </tr>
               ))}
               {visible.length === 0 ? (
@@ -203,14 +203,14 @@ function WorkPackageCard({ wp }: { wp: WorkPackage }) {
   return (
     <article className="flex flex-col gap-1.5 rounded-md border border-border bg-card p-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] text-muted-foreground">{wp.id}</span>
-        <span className={cn('rounded border px-1.5 py-0.5 font-mono text-[10px]', PRIORITY_TONE[wp.priority])}>{wp.priority}</span>
+        <span className="text-sm text-muted-foreground">{wp.id}</span>
+        <span className={cn('rounded border px-1.5 py-0.5 text-sm', PRIORITY_TONE[wp.priority])}>{wp.priority}</span>
       </div>
-      <h4 className="text-xs font-medium leading-snug text-foreground text-pretty">{wp.title}</h4>
-      <p className="font-mono text-[10px] text-muted-foreground">
+      <h4 className="text-sm font-medium leading-snug text-foreground text-pretty">{wp.title}</h4>
+      <p className="text-sm text-muted-foreground">
         {wp.repo} · gate {wp.gate}
       </p>
-      <p className="font-mono text-[10px] text-muted-foreground">{wp.runner}</p>
+      <p className="text-sm text-muted-foreground">{wp.runner}</p>
     </article>
   )
 }

@@ -26,7 +26,7 @@ export function DecisionQueue({ doc }: { doc: MissionDoc }) {
         id="decisions-heading"
         action={
           decisions.length > 0 ? (
-            <span className="font-mono text-xs text-muted-foreground">{plural(decisions.length, 'decision')}</span>
+            <span className="text-sm text-muted-foreground">{plural(decisions.length, 'decision')}</span>
           ) : null
         }
       >
@@ -41,7 +41,7 @@ export function DecisionQueue({ doc }: { doc: MissionDoc }) {
             <li key={task.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-col gap-1.5">
                 <p className="text-sm leading-snug text-foreground text-pretty">{task.title}</p>
-                <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                   <GovernanceBadge state={kind === 'approve' ? 'proposed' : 'unverified'} />
                   <Link
                     href={`/projects/${encodeURIComponent(project.id)}`}
@@ -79,7 +79,7 @@ export function DecisionQueue({ doc }: { doc: MissionDoc }) {
       )}
 
       {decisions.length > shown.length ? (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {decisions.length - shown.length} more are on their project boards.
         </p>
       ) : null}

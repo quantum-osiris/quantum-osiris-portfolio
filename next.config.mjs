@@ -10,10 +10,17 @@ const nextConfig = {
     unoptimized: true,
   },
   // v0-cms reads `.v0-cms` with `fs`, which file tracing cannot see, so deployed functions
-  // lack the content unless it is listed here. `/` needs it at runtime: its GitHub feed fetch
-  // makes it ISR, and without the content the first revalidation caches a 404 over the page.
+  // lack the content unless it is listed here. `/` is rebuilt at runtime and shows CMS notes,
+  // so without the content the first revalidation would drop them from the page.
   outputFileTracingIncludes: {
     '/*': ['./.v0-cms/**/*.md'],
+  },
+  // Temporary, so browsers do not cache them if these paths are reused.
+  async redirects() {
+    return [
+      { source: '/portfolio', destination: '/results', permanent: false },
+      { source: '/lab', destination: '/', permanent: false },
+    ]
   },
   async headers() {
     return [

@@ -85,16 +85,30 @@ test('required DOI anchors and cross-portal links are present', () => {
   assert.ok(hrefs.includes('https://quantumagentlab.com/research/echo'))
 })
 
-test('headline metrics: 2570/2570, 2.5M+ context, adverse DD delta, NCLM gate', () => {
+test('headline metrics: 2570/2570, adverse DD delta, qLDPC campaign', () => {
   const serialization = JSON.stringify(RESEARCH_PROGRAMS)
   assert.match(serialization, /2570\/2570/)
   assert.match(serialization, /\+6\.4pp/)
   assert.match(serialization, /5e-5/)
-  assert.match(serialization, /2\.0 bits\/byte/)
-  assert.match(serialization, /30\/30 held-out/)
   assert.match(serialization, /\[\[72,12,6\]\]/)
   assert.match(serialization, /smoke-bb-72/)
   assert.match(serialization, /R1–R15/)
+})
+
+test('the NCLM gate is shown as closed, with the score that keeps it closed', () => {
+  const program = RESEARCH_PROGRAMS.find((p) => p.id === 'nclm-deterministic-governance')
+  assert.match(program.hypotheses.find((h) => h.id === 'nclm-h1').verdict, /^NOT MET.*3\.51 bits\/byte/)
+  const gate = program.experiments.find((e) => e.id === 'nclm-speaking-gate')
+  assert.equal(gate.statusLabel, 'GATE CLOSED')
+  assert.doesNotMatch(JSON.stringify(program), /30\/30/)
+})
+
+test('an experiment badged as hardware validated links its evidence', () => {
+  for (const { experiments } of RESEARCH_PROGRAMS) {
+    for (const { id, badges, links } of experiments) {
+      if (badges.includes('HARDWARE_VALIDATED')) assert.ok(links.length > 0, `${id} links nothing`)
+    }
+  }
 })
 
 test('filter by status returns only matching programs', () => {

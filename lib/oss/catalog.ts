@@ -110,7 +110,7 @@ export const REPO_CATALOG: readonly CatalogRepo[] = [
     persona: 'mobile-edge',
     milestones: [
       {
-        label: '9-module Kotlin/Compose node & privacy-hardened IME (OSIRIS-ANDROID-SPEC-001)',
+        label: 'Frozen: the app and keyboard moved into horus',
         declared: 'CLAIMED',
         execution: 'EDGE_MOBILE',
         anchor: { kind: 'commit', ref: 'c6ffe6a' },

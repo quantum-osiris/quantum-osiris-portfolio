@@ -49,8 +49,8 @@ export const EPICS: readonly Epic[] = [
   {
     id: 'EPIC-NEXUS-ANDROID',
     title: 'Fold 8 Workstation & NEXUS-IME-001 Sovereign Split-Keyboard',
-    summary: 'org.horus.app foldable workstation and the zero-INTERNET split keyboard, gated by WP-03 / WP-04 and the G2 latency and security gates.',
-    repos: ['quantum-osiris/osiris-android', 'quantum-osiris/horus'],
+    summary: 'org.horus.app foldable workstation with its built-in split keyboard, gated by WP-03 / WP-04 and the G2 latency and security gates.',
+    repos: ['quantum-osiris/horus'],
   },
   {
     id: 'EPIC-QAL-IDE',
@@ -118,7 +118,7 @@ export const WORK_PACKAGES: readonly WorkPackage[] = [
     title: 'WP-03 · org.horus.app foldable workstation HUD orchestration',
     lane: 'active-sprint',
     priority: 'P1',
-    repo: 'quantum-osiris/osiris-android',
+    repo: 'quantum-osiris/horus',
     gate: 'G2',
     runner: 'Node Alpha · Fold 8',
     evidence: 'commit / device receipt',
@@ -129,7 +129,7 @@ export const WORK_PACKAGES: readonly WorkPackage[] = [
     title: 'WP-04 · NEXUS-IME-001 split-keyboard latency & security gates',
     lane: 'gate-verification',
     priority: 'P0',
-    repo: 'quantum-osiris/osiris-android',
+    repo: 'quantum-osiris/horus',
     gate: 'G2 · SYS-021',
     runner: 'Node Alpha · Fold 8',
     evidence: 'G2 latency & security gate evidence',

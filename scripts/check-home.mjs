@@ -57,16 +57,18 @@ async function checkHome(label, url, { headers, expectedCache } = {}) {
   const response = await fetch(url, { headers, redirect: 'manual', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
   const html = await response.text()
   const cache = response.headers.get('x-nextjs-cache')
-  // This heading is the CMS `labTitle`; the not-found page does not have it.
-  const heading = /<h1 id="digital-lab-heading"[^>]*>([^<]+)<\/h1>/.exec(html)?.[1]
+  const heading = /<h1 id="home-heading"[^>]*>([^<]+)<\/h1>/.exec(html)?.[1]
+  // Each CMS note on the page carries this attribute. None means the content was not deployed.
+  const notes = html.match(/<li data-note="/g)?.length ?? 0
 
   const problems = []
   if (response.status !== 200) problems.push(`expected status 200, got ${response.status}`)
   if (!heading) problems.push('the home page heading is missing')
+  if (notes === 0) problems.push('the home page has no CMS notes: `.v0-cms` is missing from the deployment')
   if (expectedCache && cache !== expectedCache) {
     problems.push(`expected x-nextjs-cache ${expectedCache}, got ${cache}: the page was not regenerated`)
   }
-  console.log(`${problems.length ? 'FAIL' : 'ok  '} / ${label}: ${response.status} ${heading ?? ''}`.trimEnd())
+  console.log(`${problems.length ? 'FAIL' : 'ok  '} / ${label}: ${response.status} "${heading ?? ''}", ${notes} CMS notes`)
   for (const problem of problems) console.log(`     ${problem}`)
   return problems.length === 0
 }

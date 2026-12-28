@@ -50,7 +50,7 @@ export function ProjectResearch({ doc, project }: { doc: MissionDoc; project: Pr
                       <FlaskConical className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                       <span className="text-pretty">{program.title}</span>
                     </span>
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className="text-sm text-muted-foreground">
                       {plural(view.hypotheses.length, 'hypothesis', 'hypotheses')} · {plural(live, 'experiment')}
                     </span>
                   </span>

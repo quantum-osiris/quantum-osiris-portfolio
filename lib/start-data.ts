@@ -32,7 +32,7 @@ export const linkGroups: LinkGroup[] = [
     links: [
       { label: 'osiris-cli', href: 'https://github.com/quantum-osiris/osiris-cli', hint: 'Canonical L0–L8 console' },
       { label: 'osiris-governance', href: 'https://github.com/quantum-osiris/osiris-governance', hint: 'RFC 8785 & grants' },
-      { label: 'osiris-android', href: 'https://github.com/quantum-osiris/osiris-android', hint: 'Kotlin edge & IME' },
+      { label: 'horus', href: 'https://github.com/quantum-osiris/horus', hint: 'Agent, Android app & keyboard' },
       { label: 'osiris-cybercontext', href: 'https://github.com/devinphillipdavis/osiris-cybercontext', hint: 'BEIR & SSHSIG capsules' },
     ],
   },
@@ -72,7 +72,7 @@ export const linkGroups: LinkGroup[] = [
       { label: 'HELIX IDE', href: 'http://localhost:3000', hint: 'localhost:3000' },
       {
         label: 'OSIRIS NEXUS IME (Spec)',
-        href: 'https://github.com/quantum-osiris/osiris-android',
+        href: 'https://github.com/quantum-osiris/horus/tree/main/android',
         hint: ':8765 reserved for on-device Android IME',
       },
     ],
@@ -82,7 +82,7 @@ export const linkGroups: LinkGroup[] = [
     title: 'Portals & archives',
     links: [
       { label: 'quantum-osiris', href: 'https://github.com/quantum-osiris', hint: 'Canonical GitHub org' },
-      { label: 'quantumosiris.com', href: 'https://quantumosiris.com', hint: 'Static record board' },
+      { label: 'quantumosiris.com', href: 'https://quantumosiris.com', hint: 'This site' },
       { label: 'quantumagentlab.com', href: 'https://quantumagentlab.com', hint: 'HELIX Workbench' },
       { label: 'IBM Quantum', href: 'https://quantum.cloud.ibm.com', hint: 'Heron r2 backends' },
     ],
@@ -152,7 +152,7 @@ export const substrateNodes: readonly SubstrateNode[] = [
       },
       {
         label: 'Stack',
-        value: 'osiris-android (9-module Kotlin/Compose + Gboard-ergonomic NEXUS IME) + osiris-edge-bridge + Termux',
+        value: 'HORUS Android app and keyboard (org.horus.app) + osiris-edge-bridge + Termux',
       },
       {
         label: 'Attestation & Conduits',

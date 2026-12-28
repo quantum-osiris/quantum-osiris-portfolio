@@ -23,7 +23,6 @@ export function SearchBar() {
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    inputRef.current?.focus()
     function onKey(e: KeyboardEvent) {
       const target = e.target as HTMLElement
       const typing = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'
@@ -66,7 +65,7 @@ export function SearchBar() {
           spellCheck={false}
           className="min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
         />
-        <kbd className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-xs text-muted-foreground sm:inline">
+        <kbd className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-sm text-muted-foreground sm:inline">
           /
         </kbd>
       </div>
@@ -84,7 +83,7 @@ export function SearchBar() {
                 inputRef.current?.focus()
               }}
               className={cn(
-                'rounded-md border px-3 py-1 font-mono text-xs transition-colors',
+                'rounded-md border px-3 py-1 text-sm transition-colors',
                 active
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground',

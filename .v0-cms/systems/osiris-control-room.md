@@ -83,7 +83,7 @@ goals:
   - id: G2 · MOBILE
     title: Signed mobile release lane
     summary: Deliver the Edge Bridge, Android app, NEXUS keyboard, and Termux as one loopback-only, upgrade-safe mobile suite.
-    owner: osiris-android · osiris-edge-bridge · osiris-mobile-termux
+    owner: horus · osiris-edge-bridge · osiris-mobile-termux
     status: AUDIT-REPORTED
     evidenceNote: The S117/S118 report cites green CI run IDs and Fold 8 instrumentation. No APK was built, signed, or installed in this page build.
     acceptance: Reproducible signed APKs, SHA-256 and signer checks, in-place upgrade, and device tests with retained receipts.
@@ -142,8 +142,8 @@ relatedLinks:
     url: https://github.com/quantum-osiris/osiris-cli
   - label: quantum-ide / Quantum Agent Lab
     url: https://github.com/quantum-osiris/quantum-ide
-  - label: osiris-android
-    url: https://github.com/quantum-osiris/osiris-android
+  - label: horus
+    url: https://github.com/quantum-osiris/horus
   - label: osiris-edge-bridge
     url: https://github.com/quantum-osiris/osiris-edge-bridge
   - label: quantumagentlab.com

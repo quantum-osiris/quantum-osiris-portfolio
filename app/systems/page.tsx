@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { PageShell } from '@/components/page-shell'
 import { SystemPortfolio } from '@/components/systems/system-portfolio'
 import { cms } from '@/lib/cms'
 
 export const metadata: Metadata = {
-  title: 'Systems Map & Governed Roadmap',
+  title: 'Systems map',
   description:
-    'A source-aware systems portfolio for OSIRIS: dual-substrate engineering, the L0–L8 governed pipeline, evidence classes, constraints, and open capability gates.',
+    'How the lab’s workstation, phone and software fit together, how evidence is labelled, and which capabilities are still open.',
   alternates: { canonical: '/systems' },
 }
 
@@ -15,5 +16,9 @@ export default async function SystemsPage() {
   const entry = await cms.getEntry('systems', 'osiris-control-room')
   if (!entry || entry.data.status !== 'published') notFound()
 
-  return <SystemPortfolio content={entry.data} />
+  return (
+    <PageShell>
+      <SystemPortfolio content={entry.data} />
+    </PageShell>
+  )
 }
