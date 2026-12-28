@@ -150,4 +150,5 @@ pnpm install --frozen-lockfile
 pnpm test        # Runs Node native TypeScript test suite (RFC 8785, ledger, governance, live gates, artifact catalog)
 pnpm typecheck   # Strict TypeScript verification (tsc --noEmit)
 pnpm build       # Production Next.js build
+pnpm check:home  # Builds, then fails unless / returns 200 from only the files a deployment gets
 ```
