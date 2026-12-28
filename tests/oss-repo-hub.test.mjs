@@ -3,6 +3,7 @@ import { test } from 'node:test'
 
 import { PERSONAS, REPO_CATALOG, repoKey } from '../lib/oss/catalog.ts'
 import { deriveCiState, gateMilestone, headlineTier } from '../lib/oss/evidence-gate.ts'
+import { readFeed } from '../lib/oss/feed-order.ts'
 import { buildRepoViews, describeLicense } from '../lib/oss/view-model.ts'
 
 const doiClaim = { label: 'x', declared: 'VERIFIED', execution: null, anchor: { kind: 'doi', ref: '10.5281/zenodo.24293756' } }
@@ -86,4 +87,19 @@ test('headline tier ignores TODO unless nothing has shipped', () => {
   assert.equal(headlineTier([gated('TODO'), gated('AUDIT-REPORTED')]), 'AUDIT-REPORTED')
   assert.equal(headlineTier([gated('TODO')]), 'TODO')
   assert.equal(headlineTier([]), null)
+})
+
+test('a rejected token falls back to public data, and only a double failure is unavailable', async () => {
+  const feed = (source) => ({ source, fetchedAt: '', reason: null, ownerPublicCount: 1, detailed: source === 'graphql', repos: [] })
+  const read = async (token, withToken, withoutToken) => {
+    const errors = []
+    const result = await readFeed({ token, withToken, withoutToken, onError: (error) => errors.push(error.message) })
+    return [result.source, errors]
+  }
+  const fail = (message) => async () => { throw new Error(message) }
+
+  assert.deepEqual(await read('t', async () => feed('graphql'), fail('unused')), ['graphql', []])
+  assert.deepEqual(await read('t', fail('401'), async () => feed('rest')), ['rest', ['401']])
+  assert.deepEqual(await read('', fail('unused'), async () => feed('rest')), ['rest', []])
+  assert.deepEqual(await read('t', fail('401'), fail('403')), ['unavailable', ['401', '403']])
 })

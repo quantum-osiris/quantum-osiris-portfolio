@@ -2,6 +2,7 @@ import 'server-only'
 
 import { GITHUB_OWNER, REPO_CATALOG } from './catalog'
 import { deriveCiState, type CheckSuiteSignal } from './evidence-gate'
+import { readFeed } from './feed-order'
 import type { LiveRepo, RepoFeed } from './view-model'
 
 /** With a token: one GraphQL call per minute (60/h against a 5,000/h budget). */
@@ -213,7 +214,7 @@ async function fetchAnonymous(): Promise<RepoFeed> {
   return {
     source: 'rest',
     fetchedAt: new Date().toISOString(),
-    reason: 'No GitHub read token is configured, so CI, releases and issue counts are not fetched.',
+    reason: 'Read without a GitHub token, so CI, releases and issue counts are not fetched.',
     ownerPublicCount: list.length < 100 ? owned.length : null,
     detailed: false,
     repos: repos.filter((repo): repo is LiveRepo => repo !== null),
@@ -222,18 +223,10 @@ async function fetchAnonymous(): Promise<RepoFeed> {
 
 /** Server-only GitHub snapshot. The token is read here and never leaves this module. */
 export async function getRepoFeed(): Promise<RepoFeed> {
-  const token = (process.env.GITHUB_TOKEN ?? process.env.GITHUB_ACCESS_TOKEN)?.trim()
-  try {
-    return token ? await fetchGraphql(token) : await fetchAnonymous()
-  } catch (error) {
-    console.error('[oss-repo-feed]', error instanceof Error ? error.message : error)
-    return {
-      source: 'unavailable',
-      fetchedAt: new Date().toISOString(),
-      reason: 'The GitHub feed could not be reached. Showing the curated catalog only; no live status is implied.',
-      ownerPublicCount: null,
-      detailed: false,
-      repos: [],
-    }
-  }
+  return readFeed({
+    token: (process.env.GITHUB_TOKEN ?? process.env.GITHUB_ACCESS_TOKEN)?.trim(),
+    withToken: fetchGraphql,
+    withoutToken: fetchAnonymous,
+    onError: (error) => console.error('[oss-repo-feed]', error instanceof Error ? error.message : error),
+  })
 }
