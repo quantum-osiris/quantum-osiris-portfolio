@@ -128,7 +128,7 @@ Untrusted proposals traverse nine deterministic stages before any state change o
 1. **Declarative Source (`.dna`)** $\to$ `organism` / `gene` / `genome` circuit families (`quantum-osiris/dnalang-core`).
 2. **Canonical IR (`SYS-021`)** $\to$ Semantic digest `LCID = SHA256(RFC8785(A_L))` & physical execution digest `PCID = SHA256(RFC8785(A_P))`.
 3. **OpenQASM 3.0 & Qiskit Lowering** $\to$ Verified across `20,000` differential conformance programs (`< 0.015%` failure bound at 95% CL; unsupported mid-circuit constructs fail closed).
-4. **TKET & Guppy/Selene Targets** $\to$ Offline Quantinuum `H2-1` `pytket` `CustomPass` compilation (`osiris-qec`, `quantinuum-qccd-showcase`) and `@guppy` HUGR / `selene-sim` ion-transport workflows (reducing `HP-004` two-qubit gates by `37.5%–42.1%`).
+4. **TKET & Guppy/Selene Targets** $\to$ Offline Quantinuum `H2-1` `pytket` `CustomPass` compilation (`osiris-qec`, `quantinuum-qccd-showcase`) and `@guppy` HUGR / `selene-sim` workflows (simulated only).
 5. **Hybrid PQC Provenance Envelopes** $\to$ Dual-signed **Ed25519 (64B) + NIST FIPS 204 `ML-DSA-65` (3,309B)** receipts (`osiris_cli/pqc_enclave.py`), with **NIST FIPS 205 `SLH-DSA`** specified as the stateless hash-based backup profile.
 
 ### 3.3 Canonical Repository Map

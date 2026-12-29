@@ -61,7 +61,7 @@ export const EPICS: readonly Epic[] = [
   {
     id: 'EPIC-QEC-2027',
     title: '2027 QEC & Hardware Campaigns',
-    summary: 'W8L-1 [[72,12,6]] qLDPC preregistration, BlueQubit Pauli-path scaling, and Quantinuum Nexus QCCD execution.',
+    summary: 'W8L-1 [[72,12,6]] qLDPC preregistration, BlueQubit Pauli-path scaling, and a planned trapped-ion feed-forward study.',
     repos: ['quantum-osiris/osiris-qec', 'quantum-osiris/quantinuum-qccd-showcase'],
   },
 ]
@@ -170,13 +170,13 @@ export const WORK_PACKAGES: readonly WorkPackage[] = [
   {
     id: 'WP-QEC-NEXUS',
     epicId: 'EPIC-QEC-2027',
-    title: 'Quantinuum Nexus QCCD physical execution (H2-1 / Helios-1)',
+    title: 'Trapped-ion feed-forward study on Quantinuum Nexus (planned)',
     lane: 'backlog',
     priority: 'P1',
     repo: 'quantum-osiris/osiris-qec',
     gate: 'G1–G8 · SYS-021',
-    runner: 'Quantinuum Nexus (queued)',
-    evidence: 'qnexus job receipt (queued)',
+    runner: 'Not assigned',
+    evidence: 'None yet. No job submitted',
   },
 ]
 
