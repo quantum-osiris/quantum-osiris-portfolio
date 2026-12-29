@@ -471,21 +471,21 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
   },
   {
     id: 'quantinuum-nexus-qccd-validation',
-    title: 'Quantinuum Nexus Trapped-Ion QCCD Hardware Validation (H2-1, H2-1E, Helios-1, Helios-1E)',
+    title: 'Trapped-Ion Feed-Forward Study on Quantinuum Nexus (Planned)',
     status: 'planned',
-    statusLabel: 'HARDWARE_QUEUED',
+    statusLabel: 'PLANNED · NOT RUN',
     tracks: ['QEC & Memory', 'Compilation & Provenance'],
     substrates: ['Quantinuum QCCD'],
     badges: ['HARDWARE_UNVALIDATED', 'PREREGISTERED'],
     summary:
-      'Following Agile Defense Systems LLC compliance clearance (Dec 22, 2026) and Quantinuum Nexus promotional access activation (Dec 24, 2026): physical QCCD execution of the frozen 20-qubit toroidal Wen-plaquette feed-forward pytket CustomPass — advancing from HARDWARE_UNVALIDATED emulator verification to physical trapped-ion mid-circuit measurement and feed-forward via qnexus, Guppy, Selene, TKET, and Tierkreis — alongside routing-free dna::}{::lang evolutionary circuit co-design.',
+      'Agile Defense Systems LLC was granted promotional access to Quantinuum Nexus on Dec 28, 2026, for independent research. The plan is to run the frozen 20-qubit toroidal Wen-plaquette preparation circuit and compare real-time feed-forward with classical post-processing. So far the circuit has only been compiled offline and simulated. No emulator or hardware job has been submitted. The preparation protocol is from Iqbal et al. (arXiv:2302.01917). This work is not affiliated with or endorsed by Quantinuum.',
     hypotheses: [
       {
         id: 'qccd-h1',
         statement:
-          'The frozen 20-qubit toroidal Wen-plaquette feed-forward circuit, verified offline on emulators, executes on physical trapped-ion QCCD hardware with mid-circuit measurement and feed-forward.',
+          'The frozen 20-qubit toroidal Wen-plaquette feed-forward circuit, checked offline in simulation, also prepares the target code space on trapped-ion hardware with mid-circuit measurement and feed-forward.',
         badges: ['HARDWARE_UNVALIDATED', 'PREREGISTERED'],
-        verdict: 'HARDWARE_QUEUED — emulator-verified only until physical execution completes',
+        verdict: 'NOT TESTED — compiled offline and simulated only',
       },
     ],
     experiments: [
@@ -493,11 +493,11 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
         id: 'qccd-wen-plaquette-20q',
         title: 'Frozen 20-Qubit Toroidal Wen-Plaquette Feed-Forward (pytket CustomPass)',
         status: 'planned',
-        statusLabel: 'HARDWARE_QUEUED · HARDWARE_UNVALIDATED',
+        statusLabel: 'PLANNED · HARDWARE_UNVALIDATED',
         badges: ['HARDWARE_UNVALIDATED', 'PREREGISTERED'],
         summary:
-          'Physical QCCD execution on H2-1 / H2-1E / Helios-1 / Helios-1E via qnexus, Guppy, Selene, TKET, and Tierkreis. Current evidence is emulator verification only (HARDWARE_UNVALIDATED); no physical trapped-ion result is claimed yet.',
-        metrics: ['20 qubits · mid-circuit measurement & feed-forward', 'Targets: H2-1, H2-1E, Helios-1, Helios-1E'],
+          'Offline H2-1 compilation (depth 19, 32 ZZPhase gates) and exact simulation of all 256 measurement patterns. 128 can occur, and all 128 reach the code space. No emulator or hardware job has been submitted, and no trapped-ion result is claimed.',
+        metrics: ['20 qubits · mid-circuit measurement & feed-forward', 'Compiled offline for H2-1 · not run'],
         links: [zenodo('10.5281/zenodo.24424726')],
       },
       {

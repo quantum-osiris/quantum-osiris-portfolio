@@ -1115,7 +1115,7 @@ export const RUNTIME_PILLARS: readonly RuntimePillar[] = [
     statusBadge: 'v0.4.0 · 20k Differential Tests',
     architecturePoints: [
       'dnalang-core lowers declarative organism/gene/genome circuit families into flat IR, computing SYS-021 semantic LCID and physical PCID digests before emitting OpenQASM 3.0 and Qiskit QuantumCircuit targets (< 0.015% failure bound across 20,000 random differential conformance programs).',
-      'Downstream target adapters compile into Quantinuum TKET (pytket CustomPass H2-1 ISA lowering in osiris-qec & quantinuum-qccd-showcase) and Guppy/Selene (@guppy HUGR / selene-sim dynamic QCCD workflows, cutting HP-004 two-qubit gates by 37.5%–42.1% via ion transport).',
+      'Downstream target adapters compile into Quantinuum TKET (pytket CustomPass H2-1 ISA lowering in osiris-qec & quantinuum-qccd-showcase) and Guppy/Selene (@guppy HUGR / selene-sim dynamic QCCD workflows, simulated only).',
       'Provenance envelopes combine classical Ed25519 (64B) with post-quantum NIST FIPS 204 ML-DSA-65 (3,309B signature in osiris_cli/pqc_enclave.py), with NIST FIPS 205 SLH-DSA specified as the stateless hash-based backup profile.',
     ],
     verificationBoundary:
@@ -1349,7 +1349,7 @@ export const SYSTEMS_RESEARCH_TRACKS: readonly SystemsResearchTrack[] = [
     technicalAnchors: [
       'Bivariate-Bicycle [[72,12,6]] CSS construction (72 data + 24 recycled ancillas = 96/98 ions on Quantinuum Helios-1) with pure-NumPy Sum-Product BP+OSD-CS recovery across 72/72 weight-1 and 2,556/2,556 weight-2 fault configurations.',
       'Non-abelian odd-k 2BGA qLDPC family (Zenodo 24486938): Frobenius rank duality across 6,480 group-algebra pairs yielding 16 odd-k CSS codes (d ≥ 4), plus pre-registered weight-6 BB search (n ∈ [60, 126]).',
-      'Offline H2-1 pytket lowering for toroidal [[16,2,4]] Wen-plaquette feed-forward state prep (Zenodo 24424726: 32 ZZPhase, depth 19) and Guppy/Selene HP-004 port reducing two-qubit gates by 37.5%–42.1% (explicitly labelled offline/simulated — zero QCCD hardware execution claimed).',
+      'Offline H2-1 pytket lowering for toroidal [[16,2,4]] Wen-plaquette feed-forward state prep (Zenodo 24424726: 32 ZZPhase, depth 19) and a Guppy/Selene HP-004 port (offline and simulated only; nothing has run on QCCD hardware).',
     ],
     primaryLinks: [
       { label: 'quantinuum-qccd-showcase', href: 'https://github.com/quantum-osiris/quantinuum-qccd-showcase' },
