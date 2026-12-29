@@ -473,12 +473,12 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
     id: 'quantinuum-nexus-qccd-validation',
     title: 'Trapped-Ion Feed-Forward Study on Quantinuum Nexus (Planned)',
     status: 'planned',
-    statusLabel: 'PLANNED · NOT RUN',
+    statusLabel: 'PLANNED · NO HARDWARE RUN',
     tracks: ['QEC & Memory', 'Compilation & Provenance'],
     substrates: ['Quantinuum QCCD'],
     badges: ['HARDWARE_UNVALIDATED', 'PREREGISTERED'],
     summary:
-      'Agile Defense Systems LLC was granted promotional access to Quantinuum Nexus on Dec 28, 2026, for independent research. The plan is to run the frozen 20-qubit toroidal Wen-plaquette preparation circuit and compare real-time feed-forward with classical post-processing. So far the circuit has only been compiled offline and simulated. No emulator or hardware job has been submitted. The preparation protocol is from Iqbal et al. (arXiv:2302.01917). This work is not affiliated with or endorsed by Quantinuum.',
+      'Agile Defense Systems LLC was granted promotional access to Quantinuum Nexus on Dec 28, 2026, for independent research. The plan is to run the frozen 20-qubit toroidal Wen-plaquette preparation circuit and compare real-time feed-forward with classical post-processing. So far the circuit has only been compiled offline and simulated. No hardware job has been submitted. The preparation protocol is from Iqbal et al. (arXiv:2302.01917). This work is not affiliated with or endorsed by Quantinuum.',
     hypotheses: [
       {
         id: 'qccd-h1',
@@ -496,7 +496,7 @@ export const RESEARCH_PROGRAMS: readonly ResearchProgram[] = [
         statusLabel: 'PLANNED · HARDWARE_UNVALIDATED',
         badges: ['HARDWARE_UNVALIDATED', 'PREREGISTERED'],
         summary:
-          'Offline H2-1 compilation (depth 19, 32 ZZPhase gates) and exact simulation of all 256 measurement patterns. 128 can occur, and all 128 reach the code space. No emulator or hardware job has been submitted, and no trapped-ion result is claimed.',
+          'Offline H2-1 compilation (depth 19, 32 ZZPhase gates) and exact simulation of all 256 measurement patterns. 128 can occur, and all 128 reach the code space. No hardware job has been submitted, and no trapped-ion result is claimed.',
         metrics: ['20 qubits · mid-circuit measurement & feed-forward', 'Compiled offline for H2-1 · not run'],
         links: [zenodo('10.5281/zenodo.24424726')],
       },

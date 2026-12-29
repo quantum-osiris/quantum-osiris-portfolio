@@ -176,7 +176,7 @@ export const WORK_PACKAGES: readonly WorkPackage[] = [
     repo: 'quantum-osiris/osiris-qec',
     gate: 'G1–G8 · SYS-021',
     runner: 'Not assigned',
-    evidence: 'None yet. No job submitted',
+    evidence: 'None yet. No hardware job submitted',
   },
 ]
 
